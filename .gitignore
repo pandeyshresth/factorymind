@@ -1,0 +1,17 @@
+.env
+*.db
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+backend/uploads/
+ml/artifacts/
+evals/results/*.json
+!evals/results/offline_hashing_k3.json
+web/node_modules/
+web/dist/
+data/ai4i2020.csv
+mobile/build/
+mobile/.dart_tool/
+.venv/
+node_modules/
+*.log

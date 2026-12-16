@@ -1,0 +1,42 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: fm_test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Tests (SQLite)
+        run: pytest -q
+      - name: Migrations apply cleanly
+        run: alembic upgrade head
+        env: { DATABASE_URL: "postgresql+psycopg://postgres:postgres@localhost:5432/fm_test" }
+      - name: Tests (Postgres + pgvector)
+        run: pytest -q
+        env: { TEST_DATABASE_URL: "postgresql+psycopg://postgres:postgres@localhost:5432/fm_test" }
+      - name: RAG eval (offline)
+        run: |
+          python -m app.seed --reset
+          python ../evals/run_eval.py --top-k 3 --out ../evals/results/ci.json
+        env: { DATABASE_URL: "sqlite:///./ci_eval.db", MODEL_DIR: "/tmp/model" }
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run build

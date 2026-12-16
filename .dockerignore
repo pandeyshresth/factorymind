@@ -1,0 +1,10 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/*.db
+backend/uploads
+ml/artifacts
+web/dist
+mobile
+.git
+.env
