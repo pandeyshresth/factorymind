@@ -48,7 +48,7 @@ class _AskScreenState extends State<AskScreen> {
       return;
     }
     setState(() => _listening = true);
-    // en_IN works well for both English and Hinglish speech
+    // en_IN (Indian English) speech recognition
     await _speech.listen(localeId: 'en_IN', onResult: (r) {
       setState(() => _q.text = r.recognizedWords);
       if (r.finalResult) setState(() => _listening = false);

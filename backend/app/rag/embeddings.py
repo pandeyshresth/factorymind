@@ -3,7 +3,7 @@
 `hashing` provider: feature hashing (word unigrams + bigrams + char 4-grams), L2-normalised.
 Offline, free and deterministic, which is ideal for tests and demos. It has little semantic
 understanding (no synonyms), so use `openai` (or a sentence-transformer) in production.
-Hybrid search (BM25 + vector) and Hinglish query normalization cover part of that gap.
+Hybrid search (BM25 + vector) and query normalization (query_normalize.py) cover part of that gap.
 """
 import hashlib
 import math
@@ -90,4 +90,4 @@ def cosine(a, b) -> float:
 STOPWORDS = set("""a an the and or of to in on for with is are was were be been being it its this that these
 those at by from as into if then than so such can could should would will shall may might do does did
 have has had not no yes how what why when where which who whom my your our their i you we they he she
-me us them please tell explain about kya hai ka ki ke ko se me mein aur""".split())
+me us them please tell explain about""".split())

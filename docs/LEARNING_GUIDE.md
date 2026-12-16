@@ -13,7 +13,7 @@ This guide tells you in which order to read the code, which experiments to run, 
 |---|---|---|
 | 1-2 | `core/config.py`, `core/security.py`, `core/deps.py`, `api/auth.py`, `tests/test_auth.py` | Add a new `viewer` role that can only see the dashboard. Write a test. |
 | 3-5 | `rag/chunking.py` → `embeddings.py` → `ingest.py` → `query_normalize.py` → `retrieve.py` → `answer.py` | Run the eval with `chunk_size` 400/800/1200 and make a table |
-| 6 | `evals/run_eval.py`, `questions*.jsonl` | Collect 30 questions from real technicians (including Hinglish) |
+| 6 | `evals/run_eval.py`, `questions*.jsonl` | Collect 30 questions from real technicians, worded the way they actually ask |
 | 7-9 | `agents/maintenance_agent.py`, `api/incidents.py`, `tests/test_workflow.py` | Add a conditional edge to the graph: if the manual search refuses, go to an `escalate` node |
 | 10-11 | `web/src/` (api.ts → auth.tsx → main.tsx → pages) | Add an "assigned to me" filter on the Work orders page |
 | 12-13 | `analytics/metrics.py`, `test_mttr_mtbf_by_hand` | Work out MTTR/MTBF for 3 incidents on paper, then match it with the test |
@@ -45,15 +45,15 @@ A troubleshooting section in a manual is usually 500-1500 characters. If chunks 
 ### Hybrid search + RRF
 Vector search captures *meaning*. BM25 captures *exact words* ("E-217", "VM-CF-20"). RRF merges both ranked lists with `1/(60+rank)`. No score normalisation is needed because only ranks are used.
 
-### Hinglish query normalization (the fix you can talk about)
-Technicians type romanized Hindi ("tel garam ho raha hai"), but the manuals are in English. Hashing embeddings and BM25 only match exact words, so on a set of 44 floor-style questions the system refused **52.6%** of valid questions, even though it had found the right section.
+### Query normalization (the fix you can talk about)
+Technicians on the shop floor often type informal questions that mix romanized Hindi words with English, while the manuals are written in formal English. Hashing embeddings and BM25 only match exact words, so on a set of 44 floor-style questions the system refused **52.6%** of valid questions, even though it had already found the right section.
 
 The fix (`rag/query_normalize.py`):
-1. Drop Hinglish filler words (hai, raha, kya, kaise ...).
-2. Expand Hinglish content words into English maintenance terms (garam → hot / overheat / heat, tel → oil).
-3. In the refusal check, count coverage **per original word**, so a word expanded into 4 synonyms still counts as one word, and ignore machine names (the search is already filtered by machine type, so they prove nothing).
+1. Drop filler words that carry no search meaning.
+2. Map informal words to the English terms the manuals use (for example, a word meaning "hot" expands to hot / overheat / heat).
+3. In the refusal check, count coverage **per original word**, so a word expanded into several synonyms still counts as one word, and ignore machine names (the search is already filtered by machine type, so they prove nothing).
 
-Method: the vocabulary and rules were tuned only on a **separate dev set** (`questions_dev.jsonl`), and the held-out set (`questions_field.jsonl`) was measured once at the end. Result on the held-out set: false refusals 52.6% → 5.3%, top-1 71.1% → 92.1%. *Interview line:* "I found the failure with my own eval, fixed it, and proved the fix on data I did not tune on."
+Method: the word list and rules were tuned only on a **separate dev set** (`questions_dev.jsonl`), and the held-out set (`questions_field.jsonl`) was measured once at the end. Result on the held-out set: false refusals 52.6% → 5.3%, top-1 71.1% → 92.1%. *Interview line:* "I found the failure with my own eval, fixed it, and proved the fix on data I did not tune on."
 
 ### Why pgvector and not a separate vector DB?
 The data is already in Postgres (machines, incidents). One query can do vector search + a `machine_type` filter + a join, with transactions, one backup and one less service to run. The HNSW index is fast enough up to millions of chunks. At hundreds of millions of vectors or very high QPS, consider Qdrant/Pinecone.
@@ -87,7 +87,7 @@ The LLM cannot be trusted, so there are 3 layers: (1) sqlglot parses the query a
 | What is RAG, and when is it better than fine-tuning? | The section above, then your example: "manuals change + citations needed → RAG" |
 | How did you choose the chunk size? | Section-aware 800/150 → your eval table → trade-off |
 | How do you catch hallucinations? | 5 layers: gate, prompt contract, citation filter, eval, refusal test |
-| How did you handle Hinglish? | Problem found by eval (52.6% false refusals) → normalization → dev/test split → 5.3% |
+| How did you handle informal or mixed-language questions? | Problem found by eval (52.6% false refusals) → query normalization → dev/test split → 5.3% |
 | Why pgvector? | One DB, filters + joins, HNSW, simple ops. Also say when you would switch |
 | Why is accuracy misleading? | 96.6% baseline example → recall/PR-AUC → threshold trade-off |
 | What if you had 10x users? | Ingestion on a Redis queue; several API workers (stateless JWT); Postgres full-text (tsvector) instead of the BM25 cache; embedding cache; semantic cache for LLM answers; a read replica for analytics; rate limiting; Langfuse for cost per tenant |

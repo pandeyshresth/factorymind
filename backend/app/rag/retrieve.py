@@ -1,8 +1,8 @@
 """Hybrid retrieval: BM25 (keywords) + vector (meaning), merged with Reciprocal Rank Fusion.
 
 Why hybrid? Fault codes such as "E-217" and part numbers get lost in vector search, while BM25
-matches them exactly. Vector search helps with loosely worded questions. Hinglish questions are
-first normalized to English terms (query_normalize.py). RRF combines both rankings without score
+matches them exactly. Vector search helps with loosely worded questions. Questions are first
+normalized to English manual terms (query_normalize.py). RRF combines both rankings without score
 normalisation: score = sum(1 / (k + rank)).
 """
 import math
@@ -93,7 +93,7 @@ def search(db: Session, query: str, machine_type: str | None = None, top_k: int 
     rows, bm25 = _corpus(db, machine_type)
     if not rows:
         return []
-    norm = normalize_query(query)  # Hinglish -> English terms; fault codes kept as written
+    norm = normalize_query(query)  # English manual terms; fault codes kept as written
     qvec = embed_query(norm)
     qtok = [t for t in tokenize(norm) if t not in STOPWORDS]
 
@@ -150,8 +150,8 @@ def search(db: Session, query: str, machine_type: str | None = None, top_k: int 
 def is_relevant(hits: list[Hit], query: str) -> bool:
     """Refusal decision: is the best chunk really about this question?
 
-    Coverage is counted per word of the question. A Hinglish word expanded into several English
-    synonyms (garam -> hot / overheat / heat) counts as covered if any synonym appears in the chunk.
+    Coverage is counted per word of the question. A word expanded into several English synonyms
+    counts as covered if any of those synonyms appears in the chunk.
     """
     if not hits:
         return False

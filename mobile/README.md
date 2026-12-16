@@ -33,6 +33,6 @@ flutter run --dart-define=API_URL=http://192.168.1.20:8000
 Login: `tech@factorymind.local` / `Tech@12345`
 
 ## Upgrade ideas
-- Server-side Whisper: a `POST /chat/voice` endpoint (audio → transcript → same RAG pipeline), better for Hinglish
+- Server-side Whisper: a `POST /chat/voice` endpoint (audio → transcript → same RAG pipeline), better for mixed-language speech
 - Photo diagnosis: image → vision LLM → fault description → RAG
 - Offline queue: save incidents when the network drops and sync later

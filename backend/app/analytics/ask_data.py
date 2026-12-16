@@ -126,7 +126,7 @@ def _rule_based(q: str) -> dict | None:
     """Templates for common questions, used in offline mode."""
     ql = q.lower()
     n = int(m.group(1)) if (m := re.search(r"\b(?:top|last|past)\s+(\d{1,3})\b", ql)) else None
-    days = int(m.group(1)) if (m := re.search(r"(\d{1,3})\s*(?:days|din)", ql)) else 90
+    days = int(m.group(1)) if (m := re.search(r"(\d{1,3})\s*(?:days)", ql)) else 90
     dt = minutes_expr("i.started_at", "i.resolved_at")
     where_days = f"i.started_at >= {days_ago_expr(days)}"
     if "downtime" in ql and ("machine" in ql or "top" in ql):
@@ -161,7 +161,7 @@ def _rule_based(q: str) -> dict | None:
                        "JOIN machines m ON m.id = p.machine_id GROUP BY m.name ORDER BY max_risk DESC LIMIT 10",
                 "chart": {"type": "bar", "x": "machine", "y": "max_risk"},
                 "explanation": "Highest predicted failure risk per machine."}
-    if "incident" in ql and ("count" in ql or "kitne" in ql or "how many" in ql):
+    if "incident" in ql and ("count" in ql or "how many" in ql):
         return {"sql": f"SELECT m.name AS machine, COUNT(*) AS incidents FROM incidents i "
                        f"JOIN machines m ON m.id = i.machine_id WHERE {where_days} GROUP BY m.name ORDER BY incidents DESC",
                 "chart": {"type": "bar", "x": "machine", "y": "incidents"},

@@ -30,7 +30,7 @@ Rules:
 4. Give likely cause(s), then numbered fix steps. Be concise and practical.
 5. If a step involves electrical, hydraulic, pneumatic or stored energy, tell the technician to apply
    lockout/tagout and get supervisor confirmation.
-6. Always reply in English, even when the question is in Hinglish."""
+6. Always reply in English, even when the question mixes in words from another language."""
 
 
 def _context(hits: list[Hit]) -> str:

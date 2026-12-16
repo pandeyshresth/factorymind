@@ -4,7 +4,7 @@ import { AnswerText, Citations, useLoad } from "../components/ui";
 
 interface Turn { q: string; a?: ChatAnswer; err?: string }
 
-const EXAMPLES = ["Spindle overload alarm E-217, what should I do?", "Press not reaching tonnage", "Conveyor belt slipping under load", "machine garam ho rahi hai"];
+const EXAMPLES = ["Spindle overload alarm E-217, what should I do?", "Press not reaching tonnage", "Conveyor belt slipping under load", "Spindle is overheating"];
 
 export default function Copilot() {
   const machines = useLoad(() => api.machines());
@@ -67,7 +67,7 @@ export default function Copilot() {
       </div>
 
       <form className="row card" style={{ marginTop: 16, position: "sticky", bottom: 16 }} onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-        <input placeholder="Describe the problem (English / Hinglish)…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input placeholder="Describe the problem…" value={q} onChange={(e) => setQ(e.target.value)} />
         <button className="primary auto" disabled={busy || !q.trim()}>{busy ? "…" : "Ask"}</button>
       </form>
     </>

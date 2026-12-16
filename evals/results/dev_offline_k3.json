@@ -16,8 +16,8 @@
     "refusal_accuracy_pct": 100.0,
     "false_refusal_pct": 0.0,
     "faithfulness_pct": 95.4,
-    "latency_ms_p50": 1.7,
-    "latency_ms_p95": 4.0,
+    "latency_ms_p50": 0.7,
+    "latency_ms_p95": 1.5,
     "llm_cost_usd_total": 0.0,
     "llm_cost_usd_per_query": 0.0,
     "failures": [
