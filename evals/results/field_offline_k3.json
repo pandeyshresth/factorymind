@@ -1,0 +1,954 @@
+{
+  "summary": {
+    "config": {
+      "llm_provider": "offline",
+      "embedding_provider": "hashing",
+      "top_k": 3,
+      "chunk_size": 800,
+      "chunk_overlap": 150
+    },
+    "n_questions": 44,
+    "n_in_scope": 38,
+    "n_out_of_scope": 6,
+    "hit_rate@3_pct": 94.7,
+    "top1_accuracy_pct": 71.1,
+    "answer_cited_correct_pct": 77.8,
+    "refusal_accuracy_pct": 66.7,
+    "false_refusal_pct": 52.6,
+    "faithfulness_pct": 100.0,
+    "latency_ms_p50": 0.5,
+    "latency_ms_p95": 0.9,
+    "llm_cost_usd_total": 0.0,
+    "llm_cost_usd_per_query": 0.0,
+    "failures": [
+      {
+        "q": "spindle bht garam hai aur machine ruk gyi, kya karu",
+        "expected": "E-101",
+        "got": [
+          "3. Fault Code E-101 Spindle Overheat",
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "3. Fault Code E-101 Spindle Overheat"
+        ],
+        "refused": true
+      },
+      {
+        "q": "overheat ke baad machine wapas kaise start kare, kitni der rukna hai",
+        "expected": "E-101",
+        "got": [
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "3. Fault Code E-101 Spindle Overheat",
+          "3. Fault Code E-101 Spindle Overheat"
+        ],
+        "refused": true
+      },
+      {
+        "q": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?",
+        "expected": "E-101",
+        "got": [
+          "3. Fault Code E-101 Spindle Overheat",
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "3. Fault Code E-101 Spindle Overheat"
+        ],
+        "refused": true
+      },
+      {
+        "q": "feed kitna kam karu overload aane pe",
+        "expected": "E-217",
+        "got": [
+          "4. Fault Code E-217 Spindle Overload and Overstrain",
+          "1. Safety Before Maintenance",
+          "7. Fault Code E-520 Axis Servo Alarm"
+        ],
+        "refused": true
+      },
+      {
+        "q": "endmill kitne minute chalana safe hai",
+        "expected": "E-217",
+        "got": [
+          "7. Fault Code E-520 Axis Servo Alarm",
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "3. Fault Code E-101 Spindle Overheat"
+        ],
+        "refused": true
+      },
+      {
+        "q": "panel ka pankha band hai, machine slow ho gyi",
+        "expected": "E-305",
+        "got": [
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "1. Safety Before Maintenance",
+          "2. Daily and Weekly Checks"
+        ],
+        "refused": true
+      },
+      {
+        "q": "coolant me kitna % oil hona chahiye",
+        "expected": "E-305",
+        "got": [
+          "6. Fault Code E-410 Low Coolant Level",
+          "3. Fault Code E-101 Spindle Overheat",
+          "2. Daily and Weekly Checks"
+        ],
+        "refused": true
+      },
+      {
+        "q": "low rpm pe heavy job chalane se machine garam",
+        "expected": "E-305",
+        "got": [
+          "3. Fault Code E-101 Spindle Overheat",
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "3. Fault Code E-101 Spindle Overheat"
+        ],
+        "refused": false
+      },
+      {
+        "q": "axis jerk maar raha hai aur ruk jata hai",
+        "expected": "E-520",
+        "got": [
+          "7. Fault Code E-520 Axis Servo Alarm",
+          "2. Daily and Weekly Checks",
+          "6. Fault Code E-410 Low Coolant Level"
+        ],
+        "refused": true
+      },
+      {
+        "q": "ATC tool chod deta hai",
+        "expected": "Tool Changer",
+        "got": [
+          "4. Fault Code E-217 Spindle Overload and Overstrain",
+          "8. Tool Changer Problems",
+          "2. Daily and Weekly Checks"
+        ],
+        "refused": false
+      },
+      {
+        "q": "har hafte machine me kya kya check karna hai",
+        "expected": "Daily and Weekly",
+        "got": [
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "2. Daily and Weekly Checks",
+          "6. Fault Code E-410 Low Coolant Level"
+        ],
+        "refused": false
+      },
+      {
+        "q": "electric panel kholne se pehle kya karna hai",
+        "expected": "Safety Before",
+        "got": [
+          "1. Safety Before Maintenance",
+          "5. Fault Code E-305 Heat Dissipation Failure",
+          "6. Fault Code E-410 Low Coolant Level"
+        ],
+        "refused": true
+      },
+      {
+        "q": "press puri tonnage nahi de raha",
+        "expected": "HP-01",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "2. Fault Code HP-01 Pressure Loss",
+          "3. Fault Code HP-03 Oil Overheating"
+        ],
+        "refused": true
+      },
+      {
+        "q": "pressure 150 pe ruk jata hai, upar nahi jata",
+        "expected": "HP-01",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "1. Hydraulic Safety",
+          "2. Fault Code HP-01 Pressure Loss"
+        ],
+        "refused": true
+      },
+      {
+        "q": "ram load pe neeche khisak raha hai",
+        "expected": "HP-01",
+        "got": [
+          "2. Fault Code HP-01 Pressure Loss",
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "1. Hydraulic Safety"
+        ],
+        "refused": true
+      },
+      {
+        "q": "tel bahut garam ho raha hai press me",
+        "expected": "HP-03",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "2. Fault Code HP-01 Pressure Loss",
+          "3. Fault Code HP-03 Oil Overheating"
+        ],
+        "refused": true
+      },
+      {
+        "q": "oil ka rang kala ho gaya aur jalne ki smell",
+        "expected": "HP-03",
+        "got": [
+          "3. Fault Code HP-03 Oil Overheating",
+          "2. Fault Code HP-01 Pressure Loss",
+          "4. Fault Code HP-07 Hydraulic Leak"
+        ],
+        "refused": true
+      },
+      {
+        "q": "press ke neeche tel gir raha hai",
+        "expected": "HP-07",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "3. Fault Code HP-03 Oil Overheating",
+          "2. Fault Code HP-01 Pressure Loss"
+        ],
+        "refused": true
+      },
+      {
+        "q": "hose phat gaya, kaun sa lagau",
+        "expected": "HP-07",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "1. Hydraulic Safety",
+          "3. Fault Code HP-03 Oil Overheating"
+        ],
+        "refused": true
+      },
+      {
+        "q": "leak haath se check kar sakte hai kya",
+        "expected": [
+          "HP-07",
+          "Hydraulic Safety"
+        ],
+        "got": [
+          "1. Hydraulic Safety",
+          "3. Fault Code HP-03 Oil Overheating",
+          "4. Fault Code HP-07 Hydraulic Leak"
+        ],
+        "refused": true
+      },
+      {
+        "q": "press pe kaam se pehle pressure kaise nikale",
+        "expected": "Hydraulic Safety",
+        "got": [
+          "4. Fault Code HP-07 Hydraulic Leak",
+          "2. Fault Code HP-01 Pressure Loss",
+          "1. Hydraulic Safety"
+        ],
+        "refused": false
+      },
+      {
+        "q": "belt fisal rahi hai maal zyada hone pe",
+        "expected": "CV-02",
+        "got": [
+          "2. Fault Code CV-02 Belt Slipping",
+          "4. Fault Code CV-09 Belt Jam or Mistracking",
+          "3. Fault Code CV-05 Motor Overload Trip"
+        ],
+        "refused": true
+      },
+      {
+        "q": "belt kitni tight honi chahiye",
+        "expected": "CV-02",
+        "got": [
+          "2. Fault Code CV-02 Belt Slipping",
+          "4. Fault Code CV-09 Belt Jam or Mistracking",
+          "3. Fault Code CV-05 Motor Overload Trip"
+        ],
+        "refused": true
+      },
+      {
+        "q": "roller ghoom nahi raha, jam hai",
+        "expected": "CV-05",
+        "got": [
+          "4. Fault Code CV-09 Belt Jam or Mistracking",
+          "3. Fault Code CV-05 Motor Overload Trip",
+          "1. Before You Start"
+        ],
+        "refused": true
+      },
+      {
+        "q": "CNC ka program kaise likhte hai G code",
+        "expected": "REFUSE",
+        "got": [
+          "4. Fault Code E-217 Spindle Overload and Overstrain",
+          "3. Fault Code E-101 Spindle Overheat",
+          "6. Fault Code E-410 Low Coolant Level"
+        ],
+        "refused": false
+      },
+      {
+        "q": "spindle bearing ka vendor kaun hai aur delivery kitne din me",
+        "expected": "REFUSE",
+        "got": [
+          "3. Fault Code E-101 Spindle Overheat",
+          "3. Fault Code E-101 Spindle Overheat",
+          "1. Safety Before Maintenance"
+        ],
+        "refused": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "question": "spindle bht garam hai aur machine ruk gyi, kya karu",
+      "machine_type": "cnc_mill",
+      "expected": "E-101",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "chiller chal raha hai fir bhi spindle temp upar ja raha",
+      "machine_type": "cnc_mill",
+      "expected": "E-101",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "3. Fault Code E-101 Spindle Overheat",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
+      ]
+    },
+    {
+      "question": "overheat ke baad machine wapas kaise start kare, kitni der rukna hai",
+      "machine_type": "cnc_mill",
+      "expected": "E-101",
+      "hit": true,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?",
+      "machine_type": "cnc_mill",
+      "expected": "E-101",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "cutting ke time awaaz aa rahi hai aur job pe lines aa rahi hai",
+      "machine_type": "cnc_mill",
+      "expected": "E-217",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "6. Fault Code E-410 Low Coolant Level",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "load meter red me ja raha hai heavy cut pe",
+      "machine_type": "cnc_mill",
+      "expected": "E-217",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "3. Fault Code E-101 Spindle Overheat",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "feed kitna kam karu overload aane pe",
+      "machine_type": "cnc_mill",
+      "expected": "E-217",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "1. Safety Before Maintenance",
+        "7. Fault Code E-520 Axis Servo Alarm"
+      ]
+    },
+    {
+      "question": "endmill kitne minute chalana safe hai",
+      "machine_type": "cnc_mill",
+      "expected": "E-217",
+      "hit": false,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "7. Fault Code E-520 Axis Servo Alarm",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "chips flute me fas rahe hai aur tool toot raha",
+      "machine_type": "cnc_mill",
+      "expected": "E-217",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "8. Tool Changer Problems",
+        "2. Daily and Weekly Checks"
+      ]
+    },
+    {
+      "question": "panel ka pankha band hai, machine slow ho gyi",
+      "machine_type": "cnc_mill",
+      "expected": "E-305",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "1. Safety Before Maintenance",
+        "2. Daily and Weekly Checks"
+      ]
+    },
+    {
+      "question": "coolant me kitna % oil hona chahiye",
+      "machine_type": "cnc_mill",
+      "expected": "E-305",
+      "hit": false,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "6. Fault Code E-410 Low Coolant Level",
+        "3. Fault Code E-101 Spindle Overheat",
+        "2. Daily and Weekly Checks"
+      ]
+    },
+    {
+      "question": "low rpm pe heavy job chalane se machine garam",
+      "machine_type": "cnc_mill",
+      "expected": "E-305",
+      "hit": true,
+      "top1": false,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "coolant pump se seeti jaisi awaaz",
+      "machine_type": "cnc_mill",
+      "expected": "E-410",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "6. Fault Code E-410 Low Coolant Level",
+        "2. Daily and Weekly Checks",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "nozzle se coolant nahi aa raha",
+      "machine_type": "cnc_mill",
+      "expected": "E-410",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "6. Fault Code E-410 Low Coolant Level",
+        "3. Fault Code E-101 Spindle Overheat",
+        "3. Fault Code E-101 Spindle Overheat"
+      ]
+    },
+    {
+      "question": "tank khali hone pe pump ka kya karu",
+      "machine_type": "cnc_mill",
+      "expected": "E-410",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "6. Fault Code E-410 Low Coolant Level",
+        "2. Daily and Weekly Checks",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
+      ]
+    },
+    {
+      "question": "Y axis atak gaya, following error bol raha",
+      "machine_type": "cnc_mill",
+      "expected": "E-520",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "7. Fault Code E-520 Axis Servo Alarm",
+        "3. Fault Code E-101 Spindle Overheat",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
+      ]
+    },
+    {
+      "question": "axis jerk maar raha hai aur ruk jata hai",
+      "machine_type": "cnc_mill",
+      "expected": "E-520",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "7. Fault Code E-520 Axis Servo Alarm",
+        "2. Daily and Weekly Checks",
+        "6. Fault Code E-410 Low Coolant Level"
+      ]
+    },
+    {
+      "question": "servo cable kat gaya lagta hai cable carrier ke paas",
+      "machine_type": "cnc_mill",
+      "expected": "E-520",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "7. Fault Code E-520 Axis Servo Alarm",
+        "1. Safety Before Maintenance",
+        "8. Tool Changer Problems"
+      ]
+    },
+    {
+      "question": "ATC tool chod deta hai",
+      "machine_type": "cnc_mill",
+      "expected": "Tool Changer",
+      "hit": true,
+      "top1": false,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "8. Tool Changer Problems",
+        "2. Daily and Weekly Checks"
+      ]
+    },
+    {
+      "question": "tool holder clamp nahi ho raha spindle me",
+      "machine_type": "cnc_mill",
+      "expected": "Tool Changer",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "8. Tool Changer Problems",
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "2. Daily and Weekly Checks"
+      ]
+    },
+    {
+      "question": "har hafte machine me kya kya check karna hai",
+      "machine_type": "cnc_mill",
+      "expected": "Daily and Weekly",
+      "hit": true,
+      "top1": false,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "2. Daily and Weekly Checks",
+        "6. Fault Code E-410 Low Coolant Level"
+      ]
+    },
+    {
+      "question": "electric panel kholne se pehle kya karna hai",
+      "machine_type": "cnc_mill",
+      "expected": "Safety Before",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "1. Safety Before Maintenance",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "6. Fault Code E-410 Low Coolant Level"
+      ]
+    },
+    {
+      "question": "press puri tonnage nahi de raha",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-01",
+      "hit": true,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "2. Fault Code HP-01 Pressure Loss",
+        "3. Fault Code HP-03 Oil Overheating"
+      ]
+    },
+    {
+      "question": "pressure 150 pe ruk jata hai, upar nahi jata",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-01",
+      "hit": true,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "1. Hydraulic Safety",
+        "2. Fault Code HP-01 Pressure Loss"
+      ]
+    },
+    {
+      "question": "ram load pe neeche khisak raha hai",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-01",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "2. Fault Code HP-01 Pressure Loss",
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "1. Hydraulic Safety"
+      ]
+    },
+    {
+      "question": "seal kit ka number kya hai press ke liye",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-01",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "2. Fault Code HP-01 Pressure Loss",
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "3. Fault Code HP-03 Oil Overheating"
+      ]
+    },
+    {
+      "question": "tel bahut garam ho raha hai press me",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-03",
+      "hit": true,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "2. Fault Code HP-01 Pressure Loss",
+        "3. Fault Code HP-03 Oil Overheating"
+      ]
+    },
+    {
+      "question": "oil ka rang kala ho gaya aur jalne ki smell",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-03",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "3. Fault Code HP-03 Oil Overheating",
+        "2. Fault Code HP-01 Pressure Loss",
+        "4. Fault Code HP-07 Hydraulic Leak"
+      ]
+    },
+    {
+      "question": "press ke neeche tel gir raha hai",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-07",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "3. Fault Code HP-03 Oil Overheating",
+        "2. Fault Code HP-01 Pressure Loss"
+      ]
+    },
+    {
+      "question": "hose phat gaya, kaun sa lagau",
+      "machine_type": "hydraulic_press",
+      "expected": "HP-07",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "1. Hydraulic Safety",
+        "3. Fault Code HP-03 Oil Overheating"
+      ]
+    },
+    {
+      "question": "leak haath se check kar sakte hai kya",
+      "machine_type": "hydraulic_press",
+      "expected": [
+        "HP-07",
+        "Hydraulic Safety"
+      ],
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "1. Hydraulic Safety",
+        "3. Fault Code HP-03 Oil Overheating",
+        "4. Fault Code HP-07 Hydraulic Leak"
+      ]
+    },
+    {
+      "question": "press pe kaam se pehle pressure kaise nikale",
+      "machine_type": "hydraulic_press",
+      "expected": "Hydraulic Safety",
+      "hit": true,
+      "top1": false,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "2. Fault Code HP-01 Pressure Loss",
+        "1. Hydraulic Safety"
+      ]
+    },
+    {
+      "question": "belt fisal rahi hai maal zyada hone pe",
+      "machine_type": "conveyor",
+      "expected": "CV-02",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "2. Fault Code CV-02 Belt Slipping",
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "3. Fault Code CV-05 Motor Overload Trip"
+      ]
+    },
+    {
+      "question": "belt kitni tight honi chahiye",
+      "machine_type": "conveyor",
+      "expected": "CV-02",
+      "hit": true,
+      "top1": true,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "2. Fault Code CV-02 Belt Slipping",
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "3. Fault Code CV-05 Motor Overload Trip"
+      ]
+    },
+    {
+      "question": "conveyor motor baar baar trip",
+      "machine_type": "conveyor",
+      "expected": "CV-05",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "3. Fault Code CV-05 Motor Overload Trip",
+        "1. Before You Start",
+        "4. Fault Code CV-09 Belt Jam or Mistracking"
+      ]
+    },
+    {
+      "question": "roller ghoom nahi raha, jam hai",
+      "machine_type": "conveyor",
+      "expected": "CV-05",
+      "hit": true,
+      "top1": false,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "3. Fault Code CV-05 Motor Overload Trip",
+        "1. Before You Start"
+      ]
+    },
+    {
+      "question": "belt ek side chali jati hai",
+      "machine_type": "conveyor",
+      "expected": "CV-09",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "2. Fault Code CV-02 Belt Slipping",
+        "3. Fault Code CV-05 Motor Overload Trip"
+      ]
+    },
+    {
+      "question": "transfer pe maal fas jata hai",
+      "machine_type": "conveyor",
+      "expected": "CV-09",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "3. Fault Code CV-05 Motor Overload Trip",
+        "2. Fault Code CV-02 Belt Slipping"
+      ]
+    },
+    {
+      "question": "CNC ka program kaise likhte hai G code",
+      "machine_type": "cnc_mill",
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": false,
+      "cited_ok": null,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "3. Fault Code E-101 Spindle Overheat",
+        "6. Fault Code E-410 Low Coolant Level"
+      ]
+    },
+    {
+      "question": "spindle bearing ka vendor kaun hai aur delivery kitne din me",
+      "machine_type": "cnc_mill",
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": false,
+      "cited_ok": null,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "3. Fault Code E-101 Spindle Overheat",
+        "1. Safety Before Maintenance"
+      ]
+    },
+    {
+      "question": "press ki tonnage 500 ton tak badha sakte hai kya",
+      "machine_type": "hydraulic_press",
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "2. Fault Code HP-01 Pressure Loss",
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "3. Fault Code HP-03 Oil Overheating"
+      ]
+    },
+    {
+      "question": "conveyor ki speed meter per minute kitni rakhni chahiye",
+      "machine_type": "conveyor",
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "1. Before You Start",
+        "3. Fault Code CV-05 Motor Overload Trip"
+      ]
+    },
+    {
+      "question": "aaj ki shift me kitne log hai",
+      "machine_type": null,
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "1. Safety Before Maintenance"
+      ]
+    },
+    {
+      "question": "overtime ka paisa kab milega",
+      "machine_type": null,
+      "expected": "REFUSE",
+      "hit": null,
+      "top1": null,
+      "refused": true,
+      "cited_ok": null,
+      "faithfulness": null,
+      "top_sections": [
+        "2. Daily and Weekly Checks",
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
+      ]
+    }
+  ]
+}

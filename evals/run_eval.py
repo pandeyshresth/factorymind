@@ -56,8 +56,9 @@ def faithful(answer: str, cited_texts: list[str]) -> float:
     return ok / len(bullets)
 
 
-def main(top_k: int, out: str | None) -> dict:
-    qs = [json.loads(line) for line in (Path(__file__).parent / "questions.jsonl").read_text().splitlines() if line]
+def main(top_k: int, out: str | None, questions: str | None = None) -> dict:
+    qfile = Path(questions) if questions else Path(__file__).parent / "questions.jsonl"
+    qs = [json.loads(line) for line in qfile.read_text(encoding="utf-8").splitlines() if line]
     db = SessionLocal()
     t_start = db.execute(select(func.max(LLMTrace.id))).scalar() or 0
     rows, lat = [], []
@@ -113,5 +114,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--top-k", type=int, default=5)
     ap.add_argument("--out")
+    ap.add_argument("--questions", help="JSONL file (default: evals/questions.jsonl)")
     a = ap.parse_args()
-    print(json.dumps(main(a.top_k, a.out), indent=2))
+    print(json.dumps(main(a.top_k, a.out, a.questions), indent=2))

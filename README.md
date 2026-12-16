@@ -90,26 +90,29 @@ Over a few minutes, CNC-03's risk goes up and an alert appears. On the dashboard
 - **Secrets** live in `.env` only (git-ignored). The app refuses to start outside dev with the default JWT secret.
 - **Audit log** records logins, chats, uploads, approvals and SQL queries.
 
-## 4. Measured results (fill in your own real numbers)
+## 4. Measured results
 
 **RAG eval:** `python ../evals/run_eval.py --top-k 3` (60 questions: 48 in-scope, 12 out-of-scope)
 
 | Config | Hit@3 | Top-1 | Refusal acc. | False refusal | Faithfulness | p50 latency |
 |---|---|---|---|---|---|---|
 | offline + hashing embeddings | 100% | 93.8% | 91.7% | 4.2% | 94.9% | <1 ms |
+| offline + hashing, **field-style set** (44 Hinglish/vague questions) | 94.7% | 71.1% | 66.7% | **52.6%** | 100% | <1 ms |
 | *your run with LLM + OpenAI embeddings* | | | | | | |
 
-> ⚠ Honest caveat: these questions and manuals were written together, so the numbers are optimistic. Add 30+ questions phrased the way a real technician would ask, then re-measure. Failures are listed in `evals/results/*.json`.
+> ⚠ Honest caveat: the first 60 questions and the manuals were written together, so those numbers are optimistic. The **field-style set** (`evals/questions_field.jsonl`: 38 in-scope + 6 out-of-scope, phrased like a technician on the floor, mostly Hinglish, no fault codes) shows the real weakness: retrieval still finds the right section (Hit@3 94.7%), but the relevance threshold refuses half of the valid Hinglish questions, because hashing embeddings only match exact words. Next fix: multilingual embeddings / an LLM, then re-tune `min_relevance` on a separate validation set (not on this test set). Run it with `python ../evals/run_eval.py --top-k 3 --questions ../evals/questions_field.jsonl`. Failures are listed in `evals/results/*.json`.
 
-**Failure model** (synthetic AI4I-like data, 10k rows, 3.8% failures, stratified test set):
+**Failure model** (real **UCI AI4I 2020** data, 10k rows, 3.39% failures, stratified 70/15/15 split, threshold tuned on validation, numbers on the 1,500-row test set):
 
-| Model | Precision | Recall | F1 | PR-AUC |
-|---|---|---|---|---|
-| Always "no failure" | — | 0.00 | — | — (accuracy 96.2%!) |
-| Logistic regression | 0.37 | 0.37 | 0.37 | 0.38 |
-| **XGBoost** | **0.89** | **0.68** | **0.77** | **0.80** |
+| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC |
+|---|---|---|---|---|---|
+| Always "no failure" | — | 0.00 | — | — | — (accuracy 96.6%!) |
+| Logistic regression | 0.51 | 0.39 | 0.44 | 0.44 | 0.94 |
+| **XGBoost** | **0.88** | **0.88** | **0.88** | **0.88** | **0.98** |
 
-Retrain on the **real** UCI data before you quote numbers: `python scripts/download_ai4i.py && cd backend && python -m app.ml.train --data ../data/ai4i2020.csv`
+XGBoost test confusion matrix: 45 failures caught, 6 missed, 6 false alarms out of 1,449 normal rows. Leaky columns (TWF, HDF, PWF, OSF, RNF) are excluded from the features.
+
+Reproduce: `python scripts/download_ai4i.py && cd backend && python -m app.ml.train --data ../data/ai4i2020.csv`. If `data/ai4i2020.csv` exists, `python -m app.seed` also trains on it instead of the synthetic generator.
 
 ## 5. Project structure
 ```

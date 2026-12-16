@@ -1,0 +1,44 @@
+{"question": "spindle bht garam hai aur machine ruk gyi, kya karu", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "chiller chal raha hai fir bhi spindle temp upar ja raha", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "overheat ke baad machine wapas kaise start kare, kitni der rukna hai", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "cutting ke time awaaz aa rahi hai aur job pe lines aa rahi hai", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "load meter red me ja raha hai heavy cut pe", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "feed kitna kam karu overload aane pe", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "endmill kitne minute chalana safe hai", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "chips flute me fas rahe hai aur tool toot raha", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "panel ka pankha band hai, machine slow ho gyi", "machine_type": "cnc_mill", "expected": "E-305"}
+{"question": "coolant me kitna % oil hona chahiye", "machine_type": "cnc_mill", "expected": "E-305"}
+{"question": "low rpm pe heavy job chalane se machine garam", "machine_type": "cnc_mill", "expected": "E-305"}
+{"question": "coolant pump se seeti jaisi awaaz", "machine_type": "cnc_mill", "expected": "E-410"}
+{"question": "nozzle se coolant nahi aa raha", "machine_type": "cnc_mill", "expected": "E-410"}
+{"question": "tank khali hone pe pump ka kya karu", "machine_type": "cnc_mill", "expected": "E-410"}
+{"question": "Y axis atak gaya, following error bol raha", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "axis jerk maar raha hai aur ruk jata hai", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "servo cable kat gaya lagta hai cable carrier ke paas", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "ATC tool chod deta hai", "machine_type": "cnc_mill", "expected": "Tool Changer"}
+{"question": "tool holder clamp nahi ho raha spindle me", "machine_type": "cnc_mill", "expected": "Tool Changer"}
+{"question": "har hafte machine me kya kya check karna hai", "machine_type": "cnc_mill", "expected": "Daily and Weekly"}
+{"question": "electric panel kholne se pehle kya karna hai", "machine_type": "cnc_mill", "expected": "Safety Before"}
+{"question": "press puri tonnage nahi de raha", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "pressure 150 pe ruk jata hai, upar nahi jata", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "ram load pe neeche khisak raha hai", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "seal kit ka number kya hai press ke liye", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "tel bahut garam ho raha hai press me", "machine_type": "hydraulic_press", "expected": "HP-03"}
+{"question": "oil ka rang kala ho gaya aur jalne ki smell", "machine_type": "hydraulic_press", "expected": "HP-03"}
+{"question": "press ke neeche tel gir raha hai", "machine_type": "hydraulic_press", "expected": "HP-07"}
+{"question": "hose phat gaya, kaun sa lagau", "machine_type": "hydraulic_press", "expected": "HP-07"}
+{"question": "leak haath se check kar sakte hai kya", "machine_type": "hydraulic_press", "expected": ["HP-07", "Hydraulic Safety"]}
+{"question": "press pe kaam se pehle pressure kaise nikale", "machine_type": "hydraulic_press", "expected": "Hydraulic Safety"}
+{"question": "belt fisal rahi hai maal zyada hone pe", "machine_type": "conveyor", "expected": "CV-02"}
+{"question": "belt kitni tight honi chahiye", "machine_type": "conveyor", "expected": "CV-02"}
+{"question": "conveyor motor baar baar trip", "machine_type": "conveyor", "expected": "CV-05"}
+{"question": "roller ghoom nahi raha, jam hai", "machine_type": "conveyor", "expected": "CV-05"}
+{"question": "belt ek side chali jati hai", "machine_type": "conveyor", "expected": "CV-09"}
+{"question": "transfer pe maal fas jata hai", "machine_type": "conveyor", "expected": "CV-09"}
+{"question": "CNC ka program kaise likhte hai G code", "machine_type": "cnc_mill", "expected": "REFUSE"}
+{"question": "spindle bearing ka vendor kaun hai aur delivery kitne din me", "machine_type": "cnc_mill", "expected": "REFUSE"}
+{"question": "press ki tonnage 500 ton tak badha sakte hai kya", "machine_type": "hydraulic_press", "expected": "REFUSE"}
+{"question": "conveyor ki speed meter per minute kitni rakhni chahiye", "machine_type": "conveyor", "expected": "REFUSE"}
+{"question": "aaj ki shift me kitne log hai", "machine_type": null, "expected": "REFUSE"}
+{"question": "overtime ka paisa kab milega", "machine_type": null, "expected": "REFUSE"}

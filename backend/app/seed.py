@@ -139,8 +139,13 @@ def seed(reset: bool = False, days: int = 180, rng_seed: int = 7) -> None:
                 ml.model_info()
             except ml.ModelNotTrained:
                 from app.ml.train import main as train
-                print("  training model (synthetic AI4I-like data)...")
-                train(None, True, get_settings().model_dir)
+                real = Path(__file__).resolve().parents[2] / "data" / "ai4i2020.csv"
+                if real.exists():
+                    print("  training model (real UCI AI4I 2020 data)...")
+                    train(str(real), False, get_settings().model_dir)
+                else:
+                    print("  training model (synthetic AI4I-like data)...")
+                    train(None, True, get_settings().model_dir)
                 ml.reload()
             seed_sensor_history(db, machines, rnd)
     print("Seed done. Logins:")
