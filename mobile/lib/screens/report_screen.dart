@@ -19,7 +19,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
   Future<void> _submit() async {
     if (_machineId == null || _desc.text.trim().length < 3) {
-      setState(() => _error = 'Machine chuno aur problem likho');
+      setState(() => _error = 'Choose a machine and describe the problem');
       return;
     }
     setState(() {
@@ -46,7 +46,7 @@ class _ReportScreenState extends State<ReportScreen> {
     return ListView(padding: const EdgeInsets.all(16), children: [
       const Text('Report a problem', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
       const SizedBox(height: 4),
-      const Text('AI agent manual + purane repairs dekh kar work order draft banayega.', style: TextStyle(color: Colors.black54)),
+      const Text('The AI agent will draft a work order from the manuals and past repairs.', style: TextStyle(color: Colors.black54)),
       const SizedBox(height: 16),
       MachinePicker(value: _machineId, onChanged: (v) => setState(() => _machineId = v)),
       const SizedBox(height: 12),
@@ -61,7 +61,7 @@ class _ReportScreenState extends State<ReportScreen> {
         label: Text(_busy ? 'Agent drafting…' : 'Report + draft work order'),
       ),
       const SizedBox(height: 8),
-      const Text('Photo se fault samajhna (vision model) roadmap me "Could" feature hai.', style: TextStyle(fontSize: 11, color: Colors.black45)),
+      const Text('Photo diagnosis (vision model) is a "Could" feature on the roadmap.', style: TextStyle(fontSize: 11, color: Colors.black45)),
     ]);
   }
 }

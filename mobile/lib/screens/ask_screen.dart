@@ -48,7 +48,7 @@ class _AskScreenState extends State<AskScreen> {
       return;
     }
     setState(() => _listening = true);
-    // en_IN English + Hinglish dono ke liye theek chalta hai
+    // en_IN works well for both English and Hinglish speech
     await _speech.listen(localeId: 'en_IN', onResult: (r) {
       setState(() => _q.text = r.recognizedWords);
       if (r.finalResult) setState(() => _listening = false);
@@ -64,7 +64,7 @@ class _AskScreenState extends State<AskScreen> {
       ),
       Expanded(
         child: _turns.isEmpty
-            ? const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('Machine ki problem likho ya bolo.\nJawab manual se, page citation ke saath aayega.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54))))
+            ? const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('Type or speak the machine problem.\nThe answer comes from the manuals, with page citations.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54))))
             : ListView.builder(
                 padding: const EdgeInsets.all(12),
                 itemCount: _turns.length,

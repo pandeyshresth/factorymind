@@ -113,7 +113,7 @@ class _WorkOrderDetailState extends State<WorkOrderDetail> {
         for (final c in (d['citations'] ?? []) as List) Text('[${c['n']}] ${c['title']} p.${c['page']} — ${c['section']}', style: const TextStyle(fontSize: 12)),
         if (wo['review_note'] != null) ...[const _H('Supervisor note'), Text(wo['review_note'])],
         const SizedBox(height: 20),
-        if (s == 'pending_approval') const Text('Waiting for supervisor approval — kaam approval ke baad hi shuru karein.', style: TextStyle(color: Colors.black54)),
+        if (s == 'pending_approval') const Text('Waiting for supervisor approval. Start work only after it is approved.', style: TextStyle(color: Colors.black54)),
         if (s == 'approved') FilledButton(onPressed: () => _set('in_progress'), child: const Text('Start work')),
         if (s == 'approved' || s == 'in_progress') ...[
           const SizedBox(height: 12),

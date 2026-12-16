@@ -1,4 +1,4 @@
-"""LLM mode ke code paths, bina real API call ke (monkeypatch)."""
+"""LLM-mode code paths, without real API calls (monkeypatch)."""
 from app.llm import client as llm
 from app.rag import answer as answer_mod
 

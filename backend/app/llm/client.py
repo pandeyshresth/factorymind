@@ -1,11 +1,11 @@
-"""Chhota sa provider-agnostic LLM client (sirf httpx, koi SDK nahi).
+"""Small provider-agnostic LLM client (httpx only, no SDK).
 
-- provider="offline": koi API call nahi. `available()` False return karta hai aur
-  baaki code deterministic fallback use karta hai (extractive answers, rule-based SQL).
-  Isse project bina API key ke bhi demo aur test ho jata hai.
+- provider="offline": no API calls. `available()` returns False and the rest of the code
+  uses deterministic fallbacks (extractive answers, rule-based SQL).
+  This lets the project be demoed and tested without an API key.
 - provider="anthropic" / "openai": real LLM.
 
-Har call ka latency/tokens/cost `llm_traces` table me jata hai.
+The latency/tokens/cost of every call goes to the `llm_traces` table.
 """
 import json
 import logging
@@ -21,7 +21,7 @@ from app.db.session import SessionLocal
 log = logging.getLogger(__name__)
 
 DEFAULT_MODELS = {"anthropic": "claude-haiku-5-5", "openai": "gpt-4o-mini"}
-# USD per 1M tokens (input, output) — apne model ke hisaab se update karo
+# USD per 1M tokens (input, output); update these for your model
 PRICES = {"anthropic": (1.0, 5.0), "openai": (0.15, 0.60)}
 
 
@@ -54,7 +54,7 @@ def _record(kind: str, provider: str, model: str, r: LLMResult) -> None:
             db.add(LLMTrace(kind=kind, provider=provider, model=model, latency_ms=r.latency_ms,
                             input_tokens=r.input_tokens, output_tokens=r.output_tokens, cost_usd=cost))
             db.commit()
-    except Exception:  # tracing kabhi main request ko fail na kare
+    except Exception:  # tracing must never fail the main request
         log.exception("failed to record llm trace")
 
 
@@ -101,7 +101,7 @@ def complete(system: str, user: str, *, kind: str = "chat", max_tokens: int = 10
 
 
 def complete_json(system: str, user: str, **kw) -> dict:
-    """LLM se JSON maango aur parse karo (```json fences bhi handle)."""
+    """Ask the LLM for JSON and parse it (also handles ```json fences)."""
     text = complete(system + "\nRespond with ONLY a valid JSON object.", user, **kw).text.strip()
     if text.startswith("```"):
         text = text.strip("`")

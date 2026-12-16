@@ -1,9 +1,9 @@
 """Embeddings.
 
 `hashing` provider: feature hashing (word unigrams + bigrams + char 4-grams), L2-normalised.
-Offline, free, deterministic — tests aur demo ke liye perfect. Semantic samajh kam hai
-(synonyms nahi pakadta), isliye production me `openai` (ya koi sentence-transformer) use karo.
-Hybrid search (BM25 + vector) isi kami ko cover karta hai.
+Offline, free and deterministic, which is ideal for tests and demos. It has little semantic
+understanding (no synonyms), so use `openai` (or a sentence-transformer) in production.
+Hybrid search (BM25 + vector) and Hinglish query normalization cover part of that gap.
 """
 import hashlib
 import math
@@ -18,7 +18,7 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 
 
 def stem(t: str) -> str:
-    """Bahut halka stemmer: reaching->reach, slipping->slip, alarms->alarm."""
+    """Very light stemmer: reaching->reach, slipping->slip, alarms->alarm."""
     for suf in ("ing", "ed", "es", "s"):
         if len(t) > len(suf) + 3 and t.endswith(suf):
             t = t[: -len(suf)]

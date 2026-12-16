@@ -1,4 +1,4 @@
-// Chhota typed API client. Token localStorage me (demo ke liye theek; production me httpOnly cookie better).
+// Small typed API client. The token is kept in localStorage (fine for a demo; use an httpOnly cookie in production).
 const BASE = import.meta.env.VITE_API_URL || "/api";
 
 export type Role = "technician" | "supervisor" | "admin";

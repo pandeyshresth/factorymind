@@ -4,7 +4,7 @@ import tempfile
 
 _tmp = tempfile.mkdtemp(prefix="fm_test_")
 os.environ.update({
-    # CI me Postgres+pgvector pe chalane ke liye TEST_DATABASE_URL set karo
+    # Set TEST_DATABASE_URL to run on Postgres+pgvector in CI
     "DATABASE_URL": os.environ.get("TEST_DATABASE_URL", f"sqlite:///{_tmp}/test.db"),
     "MODEL_DIR": f"{_tmp}/model",
     "UPLOAD_DIR": f"{_tmp}/uploads",

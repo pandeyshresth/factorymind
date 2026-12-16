@@ -1,9 +1,9 @@
-"""UCI AI4I 2020 Predictive Maintenance dataset download karo (10,000 rows, CC BY 4.0).
+"""Download the UCI AI4I 2020 Predictive Maintenance dataset (10,000 rows, CC BY 4.0).
 
     python scripts/download_ai4i.py            # -> data/ai4i2020.csv
     cd backend && python -m app.ml.train --data ../data/ai4i2020.csv
 
-Agar URL badal gaya ho to manually download karo:
+If the URL has changed, download it manually:
 https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
 """
 import io

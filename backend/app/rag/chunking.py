@@ -1,12 +1,12 @@
 """Section-aware chunking.
 
-Strategy: page ka text paragraphs me todo, headings (numbered "4.2 Spindle...", markdown "#",
-ya ALL CAPS lines) ko section title maano, phir paragraphs ko ~chunk_size characters tak pack
-karo with overlap. Har chunk ke saath page aur section yaad rakho -> citations ke liye.
+Strategy: split each page into paragraphs, treat headings (numbered "4.2 Spindle...", markdown "#",
+or ALL CAPS lines) as section titles, then pack paragraphs into ~chunk_size characters with
+overlap. Every chunk remembers its page and section, which the citations use.
 
-Kyu ~800 chars? Manual ka ek troubleshooting step usually 1-3 paragraph hota hai. Bahut chhota
-chunk context tod deta hai, bahut bada chunk irrelevant text laata hai aur LLM tokens kharch
-karta hai. Ise eval set (evals/) pe hit-rate dekh kar tune karo.
+Why ~800 chars? A troubleshooting step in a manual is usually 1-3 paragraphs. Chunks that are too
+small break the context; chunks that are too big bring in irrelevant text and waste LLM tokens.
+Tune it by watching the hit rate on the eval set (evals/).
 """
 import re
 from dataclasses import dataclass
@@ -25,7 +25,7 @@ LINE_HEADING = re.compile(r"^(#{1,6}\s+.+|\d+(\.\d+)*\.?\s+[A-Z][^.]{2,80})$")
 
 
 def _is_line_heading(line: str) -> bool:
-    # PDFs me blank lines aksar gaayab hoti hain, isliye har line check karo (numbered/markdown only)
+    # PDFs often lose blank lines, so check every line (numbered/markdown headings only)
     line = line.strip()
     return bool(LINE_HEADING.match(line)) and len(line) < 90 and len(line.split()) <= 10 and not line.endswith(".")
 
@@ -70,9 +70,9 @@ def chunk_pages(pages: list[str], chunk_size: int = 800, overlap: int = 150) -> 
             if len(buf) + len(para) + 1 > chunk_size and buf:
                 tail = buf[-overlap:] if overlap else ""
                 flush()
-                # overlap ko word boundary se shuru karo
+                # start the overlap at a word boundary
                 buf = tail[tail.find(" ") + 1:] + " " if " " in tail else ""
-            # bahut lamba paragraph -> sentence se todo
+            # very long paragraph -> split by sentence
             while len(para) > chunk_size:
                 cut = para.rfind(". ", 0, chunk_size)
                 cut = cut + 1 if cut > chunk_size // 3 else chunk_size

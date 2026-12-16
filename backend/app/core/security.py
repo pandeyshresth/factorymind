@@ -1,4 +1,4 @@
-"""Password hashing (PBKDF2-SHA256, stdlib) aur JWT tokens."""
+"""Password hashing (PBKDF2-SHA256, stdlib) and JWT tokens."""
 import base64
 import hashlib
 import hmac

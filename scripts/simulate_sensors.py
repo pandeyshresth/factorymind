@@ -1,7 +1,7 @@
-"""Live sensor stream simulator (demo ke liye). Data SIMULATED hai — dashboard pe yahi likha hai.
+"""Live sensor stream simulator (for demos). The data is SIMULATED, and the dashboard says so.
 
-Har N seconds me har machine ki ek reading API ko bhejta hai. Ek machine ko dheere dheere
-"kharab" karta hai (tool wear + torque badhte hain) taaki live demo me risk badhe aur alert aaye.
+Every N seconds it sends one reading per machine to the API. One machine slowly "degrades"
+(tool wear and torque rise) so that its risk climbs and an alert appears during a live demo.
 
     python scripts/simulate_sensors.py --api http://localhost:8000 --degrade CNC-03 --interval 3
 """

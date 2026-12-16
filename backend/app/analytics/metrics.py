@@ -3,10 +3,10 @@
 MTTR = total repair time / number of repairs
 MTBF = total operating (up) time / number of failures
 Availability = uptime / (uptime + downtime)
-Pareto = kaunse fault codes sabse zyada downtime ka kaaran hain (80/20 rule)
+Pareto = which fault codes cause the most downtime (80/20 rule)
 
-Note: AI4I dataset me time/machine ID nahi hai, isliye ye numbers synthetic repair logs
-(scripts/seed.py) se aate hain. Dashboard pe "simulated data" label dikhaya jata hai.
+Note: the AI4I dataset has no timestamps or machine IDs, so these numbers come from the synthetic
+repair logs (app/seed.py). The dashboard shows a "simulated data" label.
 """
 from collections import defaultdict
 from datetime import datetime, timedelta

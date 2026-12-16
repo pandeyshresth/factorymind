@@ -4,7 +4,7 @@ import { AnswerText, Citations, useLoad } from "../components/ui";
 
 interface Turn { q: string; a?: ChatAnswer; err?: string }
 
-const EXAMPLES = ["Spindle overload alarm E-217, kya karun?", "Press not reaching tonnage", "Conveyor belt slipping under load", "machine garam ho rahi hai"];
+const EXAMPLES = ["Spindle overload alarm E-217, what should I do?", "Press not reaching tonnage", "Conveyor belt slipping under load", "machine garam ho rahi hai"];
 
 export default function Copilot() {
   const machines = useLoad(() => api.machines());

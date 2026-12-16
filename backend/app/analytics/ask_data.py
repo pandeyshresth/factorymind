@@ -1,12 +1,12 @@
 """Ask-your-data: natural language -> SAFE SQL -> rows + chart spec.
 
 Guardrails (master plan section 8):
-1. Sirf ek SELECT statement (sqlglot se parse karke check).
-2. Sirf allowed tables (users, audit_logs, chunks, llm_traces kabhi nahi).
+1. Exactly one SELECT statement (parsed and checked with sqlglot).
+2. Allowed tables only (users, audit_logs, chunks and llm_traces are never allowed).
 3. Dangerous functions block (pg_sleep, pg_read_file, dblink, ...).
-4. LIMIT hamesha lagta hai (sql_row_limit).
-5. Read-only execution: Postgres pe read-only role + READ ONLY transaction + statement_timeout;
-   SQLite pe PRAGMA query_only.
+4. A LIMIT is always applied (sql_row_limit).
+5. Read-only execution: on Postgres a read-only role + READ ONLY transaction + statement_timeout;
+   on SQLite PRAGMA query_only.
 """
 import re
 import time
@@ -80,7 +80,7 @@ def validate_sql(sql: str) -> str:
             continue
         if t.args.get("db") or name not in ALLOWED_TABLES:
             raise UnsafeSQL(f"Table '{t.sql()}' is not allowed")
-    # LIMIT enforce karo (ya chhota karo)
+    # Enforce the LIMIT (or lower it)
     limit = tree.args.get("limit")
     if limit is None or not isinstance(limit.expression, exp.Literal) or int(limit.expression.this) > s.sql_row_limit:
         tree = tree.limit(s.sql_row_limit)
@@ -123,7 +123,7 @@ def _jsonable(v):
 
 
 def _rule_based(q: str) -> dict | None:
-    """Offline mode ke liye common sawalon ke templates."""
+    """Templates for common questions, used in offline mode."""
     ql = q.lower()
     n = int(m.group(1)) if (m := re.search(r"\b(?:top|last|past)\s+(\d{1,3})\b", ql)) else None
     days = int(m.group(1)) if (m := re.search(r"(\d{1,3})\s*(?:days|din)", ql)) else 90
@@ -185,7 +185,7 @@ def ask(question: str) -> dict:
     if plan is None:
         plan = _rule_based(question)
     if plan is None or not plan.get("sql"):
-        return {"ok": False, "error": "Is sawal ko samajh nahi paya. Try: 'top 5 machines by downtime', "
+        return {"ok": False, "error": "Could not understand this question. Try: 'top 5 machines by downtime', "
                                       "'most common faults', 'MTTR by machine', 'incidents per month'.", "mode": mode}
     try:
         safe_sql = validate_sql(plan["sql"])

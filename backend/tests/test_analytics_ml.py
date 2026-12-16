@@ -9,7 +9,7 @@ from app.ml.features import FEATURES, LEAKY_COLUMNS
 
 
 def test_mttr_mtbf_by_hand():
-    """Numbers haath se verify: 1 machine, 10 din window, 2 failures (1h + 3h)."""
+    """Numbers checked by hand: 1 machine, 10-day window, 2 failures (1h + 3h)."""
     from sqlalchemy import create_engine
     from sqlalchemy.orm import Session
 

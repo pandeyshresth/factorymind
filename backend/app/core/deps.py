@@ -1,4 +1,4 @@
-"""FastAPI dependencies: current user aur role checks."""
+"""FastAPI dependencies: current user and role checks."""
 from collections.abc import Callable
 
 import jwt

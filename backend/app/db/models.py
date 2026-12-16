@@ -1,4 +1,4 @@
-"""Database tables — master plan ke 'Database tables' section ke hisaab se."""
+"""Database tables, following the 'Database tables' section of the project plan."""
 from datetime import UTC, datetime
 
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
@@ -14,9 +14,9 @@ def utcnow() -> datetime:
 
 
 class EmbeddingType(TypeDecorator):
-    """Postgres pe pgvector `vector(dim)`, baaki DBs (SQLite tests) pe JSON list.
+    """pgvector `vector(dim)` on Postgres, a JSON list on other databases (SQLite tests).
 
-    Isse same code local SQLite aur production Postgres dono pe chalta hai.
+    This lets the same code run on local SQLite and on production Postgres.
     """
 
     impl = JSON
@@ -153,7 +153,7 @@ class AuditLog(Base):
 
 
 class LLMTrace(Base):
-    """Har LLM call ka latency/cost record — Langfuse na ho tab bhi observability."""
+    """Latency/cost record of every LLM call, so there is observability even without Langfuse."""
 
     __tablename__ = "llm_traces"
     id: Mapped[int] = mapped_column(primary_key=True)

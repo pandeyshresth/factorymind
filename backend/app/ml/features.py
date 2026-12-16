@@ -1,8 +1,8 @@
 """AI4I 2020 features.
 
-LEAKAGE RULE: TWF, HDF, PWF, OSF, RNF columns failure ke *types* hain — ye answer hi hain.
-Inhe input banaya to model 100% accurate dikhega par real life me bekaar hoga.
-Isliye sirf sensor values + engineered features use karte hain.
+LEAKAGE RULE: the TWF, HDF, PWF, OSF and RNF columns are failure *types*, i.e. the answer itself.
+Using them as inputs makes the model look 100% accurate but useless in real life.
+So only sensor values and engineered features are used.
 """
 import numpy as np
 import pandas as pd
@@ -44,10 +44,10 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def synthetic_ai4i(n: int = 10_000, seed: int = 42) -> pd.DataFrame:
-    """AI4I 2020 jaisa synthetic data, dataset paper ke documented failure rules ke saath.
+    """Synthetic data like AI4I 2020, using the failure rules documented in the dataset paper.
 
-    Real dataset UCI se download karo (scripts/download_ai4i.py). Ye generator sirf tab use
-    hota hai jab internet na ho / CI me.
+    Download the real dataset from UCI (scripts/download_ai4i.py). This generator is only used
+    when there is no internet, or in CI.
     """
     rng = np.random.default_rng(seed)
     ptype = rng.choice(["L", "M", "H"], size=n, p=[0.5, 0.3, 0.2])

@@ -1,89 +1,100 @@
-# Learning guide: har part ko khud explain kar sako
+# Learning guide: be able to explain every part yourself
 
-Master plan ka goal: *"Har part itna samajhna ki interview me bina ruke explain kar sakun."*
-Is guide me bataya gaya hai ki kis order me code padhna hai, kya experiment karke dekhna hai, aur interview me kya bolna hai.
+Goal of the project: *"Understand every part well enough to explain it in an interview without stopping."*
+This guide tells you in which order to read the code, which experiments to run, and what to say in an interview or viva.
 
-> Ye code ek starting point hai. Har week ek part padho, use todo, wapas banao, aur apne numbers measure karo. Interview me wahi bolo jo tumne khud kiya aur measure kiya.
+> This code is a starting point. Read one part a week, break it, rebuild it, and measure your own numbers. In an interview, only talk about what you did and measured yourself.
 
 ---
 
-## Week-by-week reading order (roadmap ke saath)
+## Week-by-week reading order
 
-| Weeks | Padho | Khud karo |
+| Weeks | Read | Do it yourself |
 |---|---|---|
-| 1-2 | `core/config.py`, `core/security.py`, `core/deps.py`, `api/auth.py`, `tests/test_auth.py` | Ek naya role `viewer` add karo jo sirf dashboard dekh sake. Test likho. |
-| 3-5 | `rag/chunking.py` → `embeddings.py` → `ingest.py` → `retrieve.py` → `answer.py` | `chunk_size` 400/800/1200 karke eval chalao aur table banao |
-| 6 | `evals/run_eval.py`, `questions.jsonl` | 30 naye sawal likho jaise asli technician poochega (Hinglish bhi) |
-| 7-9 | `agents/maintenance_agent.py`, `api/incidents.py`, `tests/test_workflow.py` | Graph me conditional edge daalo: manual refuse kare to `escalate` node |
-| 10-11 | `web/src/` (api.ts → auth.tsx → main.tsx → pages) | Work orders page pe "assigned to me" filter banao |
-| 12-13 | `analytics/metrics.py`, `test_mttr_mtbf_by_hand` | 3 incidents ka MTTR/MTBF kaagaz pe nikalo, phir test se match karo |
-| 14-15 | `ml/features.py` → `train.py` → `predict.py`, `analytics/alerts.py` | Real AI4I data pe train karo, confusion matrix samjho |
-| 16-17 | `mobile/lib/` | `flutter create .`, app chalao, phone se incident banao |
-| 18 | `analytics/ask_data.py`, `test_unsafe_sql_blocked` | 5 attack queries socho jo validator tod sakein, test likho |
-| 19 | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `migrations/` | Render/Railway pe deploy karo, live link README me daalo |
-| 20 | README, demo video | Ek naya dost sirf README padh ke setup kar le, tab done |
+| 1-2 | `core/config.py`, `core/security.py`, `core/deps.py`, `api/auth.py`, `tests/test_auth.py` | Add a new `viewer` role that can only see the dashboard. Write a test. |
+| 3-5 | `rag/chunking.py` → `embeddings.py` → `ingest.py` → `query_normalize.py` → `retrieve.py` → `answer.py` | Run the eval with `chunk_size` 400/800/1200 and make a table |
+| 6 | `evals/run_eval.py`, `questions*.jsonl` | Collect 30 questions from real technicians (including Hinglish) |
+| 7-9 | `agents/maintenance_agent.py`, `api/incidents.py`, `tests/test_workflow.py` | Add a conditional edge to the graph: if the manual search refuses, go to an `escalate` node |
+| 10-11 | `web/src/` (api.ts → auth.tsx → main.tsx → pages) | Add an "assigned to me" filter on the Work orders page |
+| 12-13 | `analytics/metrics.py`, `test_mttr_mtbf_by_hand` | Work out MTTR/MTBF for 3 incidents on paper, then match it with the test |
+| 14-15 | `ml/features.py` → `train.py` → `predict.py`, `analytics/alerts.py` | Train on the real AI4I data and understand the confusion matrix |
+| 16-17 | `mobile/lib/` | `flutter create .`, run the app, create an incident from a phone |
+| 18 | `analytics/ask_data.py`, `test_unsafe_sql_blocked` | Think of 5 attack queries that could break the validator and write tests |
+| 19 | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `migrations/` | Deploy to Render/Railway and put the live link in the README |
+| 20 | README, demo video | Done when a friend can set it up using only the README |
 
 ---
 
-## Core concepts (simple bhasha me)
+## Core concepts in plain words
 
 ### RAG (Retrieval-Augmented Generation)
-LLM ko pehle se manual yaad nahi hota. Hum sawal ke hisaab se manual ke sahi tukde (chunks) dhundte hain aur LLM ko bolte hain "sirf inme se jawab do, aur [n] se source batao". Isse 3 fayde hote hain: jawab fresh data pe hota hai, source verify ho sakta hai, aur model ko retrain nahi karna padta.
+An LLM does not know your manuals. For each question we find the right pieces (chunks) of the manuals and tell the LLM "answer only from these, and cite the source with [n]". This gives 3 benefits: answers use fresh data, sources can be verified, and the model never needs retraining.
 
-**RAG vs fine-tuning:** Jab knowledge badalta rehta ho (naye manuals aate rahein) aur citation chahiye, tab RAG. Jab model ka *style/format/behaviour* sikhana ho (jaise hamesha JSON me reply), ya domain ki bhasha sikhani ho, tab fine-tuning. Aksar dono saath chalte hain. Fine-tuning se facts reliably "yaad" nahi hote aur source bhi nahi milta.
+**RAG vs fine-tuning:** use RAG when the knowledge keeps changing (new manuals arrive) and you need citations. Use fine-tuning to teach the model a *style, format or behaviour* (for example, always reply in JSON) or domain language. They are often combined. Fine-tuning does not reliably "memorise" facts and gives no source.
 
-### Chunk size kaise chuna?
-Manual ka ek troubleshooting section aam taur pe 500-1500 characters ka hota hai. Chunk agar chhota ho to "Symptom" ek chunk me aur "Steps" doosre me chale jaate hain. Agar bada ho to retrieval me irrelevant text aata hai aur tokens kharch hote hain. Isliye 800 chars + 150 overlap se shuru kiya, chunk ko section heading pe todte hain (section-aware), aur **eval set pe hit-rate dekh ke tune** karte hain. *Interview line:* "Maine 400/800/1200 try kiya, 800 pe hit@3 X% tha, aur ye mere measured numbers hain."
+### How was the chunk size chosen?
+A troubleshooting section in a manual is usually 500-1500 characters. If chunks are too small, "Symptom" ends up in one chunk and "Steps" in another. If they are too big, retrieval brings in irrelevant text and wastes tokens. So we start with 800 chars + 150 overlap, split at section headings (section-aware), and **tune by watching the hit rate on the eval set**. *Interview line:* "I tried 400/800/1200; at 800 hit@3 was X%, and these are my measured numbers."
 
-### Hallucination kaise pakdi?
-1. **Relevance gate:** retrieval weak ho to LLM ko call hi nahi karte, seedha "mujhe nahi pata" bolte hain.
-2. **Prompt contract:** model ko bola jaata hai ki sirf excerpts se jawab de aur na mile to `I_DONT_KNOW` likhe.
-3. **Citation check:** jo [n] answer me nahi hai wo source hata dete hain. Answer bina citation ke aaye to suspicious hai.
-4. **Eval:** faithfulness metric (answer ke bullets cited chunk me grounded hain ya nahi) aur refusal accuracy out-of-scope sawalon pe.
-5. Upgrade: Ragas ya LLM-as-judge se faithfulness score nikalna.
+### How are hallucinations caught?
+1. **Relevance gate:** if retrieval is weak, the LLM is not called at all and the answer is "I don't know".
+2. **Prompt contract:** the model must answer only from the excerpts and write `I_DONT_KNOW` otherwise.
+3. **Citation check:** sources not cited with [n] in the answer are dropped. An answer without citations is suspicious.
+4. **Eval:** a faithfulness metric (are the answer's bullets grounded in the cited chunk?) and refusal accuracy on out-of-scope questions.
+5. Upgrade: Ragas or LLM-as-judge faithfulness scores.
 
 ### Hybrid search + RRF
-Vector search *meaning* pakadta hai ("machine garam" ≈ "overheat"). BM25 *exact words* pakadta hai ("E-217", "VM-CF-20"). RRF dono ranked lists ko jodta hai: `1/(60+rank)`. Isme scores ko normalise nahi karna padta kyunki sirf rank use hoti hai.
+Vector search captures *meaning*. BM25 captures *exact words* ("E-217", "VM-CF-20"). RRF merges both ranked lists with `1/(60+rank)`. No score normalisation is needed because only ranks are used.
 
-### pgvector kyu, alag vector DB kyu nahi?
-Data already Postgres me hai (machines, incidents). Ek hi query me vector search + `machine_type` filter + join ho jaata hai, transactions milte hain, backup ek hi jagah hota hai, aur ek service kam chalani padti hai. Lakhon chunks tak HNSW index kaafi fast hai. Crores of vectors ya bahut high QPS pe Qdrant/Pinecone sochna padega.
+### Hinglish query normalization (the fix you can talk about)
+Technicians type romanized Hindi ("tel garam ho raha hai"), but the manuals are in English. Hashing embeddings and BM25 only match exact words, so on a set of 44 floor-style questions the system refused **52.6%** of valid questions, even though it had found the right section.
 
-### Accuracy imbalanced data me dhokha kyu deti hai?
-Is data me 96.2% rows "no failure" hain. Jo model hamesha "no failure" bole uski accuracy 96.2% aayegi, lekin wo ek bhi failure nahi pakdega. Isliye **recall** (kitne asli failures pakde), **precision** (kitne alerts sahi the) aur **PR-AUC** report karte hain. Threshold bhi validation set pe tune karte hain (best F1), 0.5 default nahi lete. Business me sawal ye hai: ek missed failure (downtime) mehenga hai ya ek false alarm (technician ka time)? Threshold usi trade-off se aata hai.
+The fix (`rag/query_normalize.py`):
+1. Drop Hinglish filler words (hai, raha, kya, kaise ...).
+2. Expand Hinglish content words into English maintenance terms (garam → hot / overheat / heat, tel → oil).
+3. In the refusal check, count coverage **per original word**, so a word expanded into 4 synonyms still counts as one word, and ignore machine names (the search is already filtered by machine type, so they prove nothing).
+
+Method: the vocabulary and rules were tuned only on a **separate dev set** (`questions_dev.jsonl`), and the held-out set (`questions_field.jsonl`) was measured once at the end. Result on the held-out set: false refusals 52.6% → 5.3%, top-1 71.1% → 92.1%. *Interview line:* "I found the failure with my own eval, fixed it, and proved the fix on data I did not tune on."
+
+### Why pgvector and not a separate vector DB?
+The data is already in Postgres (machines, incidents). One query can do vector search + a `machine_type` filter + a join, with transactions, one backup and one less service to run. The HNSW index is fast enough up to millions of chunks. At hundreds of millions of vectors or very high QPS, consider Qdrant/Pinecone.
+
+### Why is accuracy misleading on imbalanced data?
+In the AI4I data, 96.6% of rows are "no failure". A model that always says "no failure" gets 96.6% accuracy but never catches a single failure. So we report **recall** (how many real failures were caught), **precision** (how many alerts were right) and **PR-AUC**. The threshold is tuned on the validation set (best F1) instead of the 0.5 default. The business question is: is a missed failure (downtime) more expensive than a false alarm (technician time)? The threshold comes from that trade-off.
 
 ### Data leakage (TWF/HDF/PWF/OSF/RNF)
-Ye columns failure ka *type* batate hain, yaani answer khud hi. Inhe input bana diya to model ~100% score karega lekin production me kaam nahi karega, kyunki real time pe ye values pata hi nahi hoti. `features.py` me `assert` laga hai jo inhe features me aane nahi deta.
+These columns give the *type* of failure, i.e. the answer itself. Using them as inputs makes the model score ~100% but fail in production, because these values are not known in real time. `features.py` has an `assert` that keeps them out of the features.
 
 ### SHAP
-Har prediction ke liye ye batata hai ki har feature ne risk kitna badhaya ya ghataya. XGBoost me TreeSHAP built-in hai (`pred_contribs=True`), isliye alag library ki zaroorat nahi padi. Dashboard pe "Tool wear × torque (overstrain)" isi se aata hai, aur supervisor ko model pe bharosa isi wajah se hota hai.
+For each prediction, SHAP shows how much each feature pushed the risk up or down. XGBoost has TreeSHAP built in (`pred_contribs=True`), so no extra library is needed. The dashboard's "Tool wear × torque (overstrain)" comes from it, and it is why a supervisor can trust the model.
 
 ### MTTR / MTBF
-- MTTR = total repair time / repairs. Example: 1h + 3h repair → 2h.
-- MTBF = total uptime / failures. Example: 10 din = 240h, downtime 4h → (240−4)/2 = 118h.
+- MTTR = total repair time / repairs. Example: 1h + 3h repairs → 2h.
+- MTBF = total uptime / failures. Example: 10 days = 240h, downtime 4h → (240−4)/2 = 118h.
 - Availability = uptime / total time = 236/240 = 98.3%.
-Ye exact example `test_mttr_mtbf_by_hand` me hai.
+This exact example is in `test_mttr_mtbf_by_hand`.
 
 ### Human-in-the-loop agent
-Agent ke paas koi "execute" tool hai hi nahi. Wo sirf draft banata hai, aur status machine (`pending_approval → approved → in_progress → done`) server pe enforce hoti hai. UI chhupa dena kaafi nahi hai: API khud technician ko 403/409 deti hai.
+The agent has no "execute" tool at all. It only drafts, and the status machine (`pending_approval → approved → in_progress → done`) is enforced on the server. Hiding buttons in the UI is not enough: the API itself returns 403/409 to a technician.
 
 ### Text-to-SQL safety (defense in depth)
-LLM pe bharosa nahi kar sakte, isliye 3 parat hain: (1) sqlglot se parse karke check ki sirf SELECT ho aur allowed tables hon, (2) DB role `fm_readonly` jiske paas sirf 6 tables pe SELECT hai, (3) READ ONLY transaction + timeout + LIMIT. Ek parat fail ho to doosri bacha leti hai.
+The LLM cannot be trusted, so there are 3 layers: (1) sqlglot parses the query and checks it is a single SELECT on allowed tables, (2) the `fm_readonly` database role only has SELECT on 6 tables, (3) a READ ONLY transaction + timeout + LIMIT. If one layer fails, the next one still protects the data.
 
 ---
 
-## Interview sawal: jawab ka dhaancha
-| Sawal | Bolne ka structure |
+## Interview questions: how to structure the answer
+| Question | Structure |
 |---|---|
-| RAG kya hai, fine-tuning se kab behtar? | Upar wala section. Phir apna example do: "manuals badalte hain + citation chahiye → RAG" |
-| Chunk size kaise chuna? | Section-aware 800/150 → apni eval table → trade-off |
-| Hallucination kaise pakdi? | 5 parat: gate, prompt contract, citation filter, eval, refusal test |
-| pgvector kyu? | Ek DB, filters+joins, HNSW, ops simple. Kab badloge, ye bhi batao |
-| Accuracy dhokha kyu? | 96.2% baseline example → recall/PR-AUC → threshold trade-off |
-| 10x users aaye to? | Ingestion Redis queue pe; API ke multiple workers (stateless JWT); BM25 cache ki jagah Postgres full-text (tsvector); embeddings cache; LLM responses ke liye semantic cache; read replica analytics ke liye; rate limiting; Langfuse se cost per tenant |
-| Sabse mushkil bug? | **Apna asli bug batao.** Example jo build me aaya: pgvector `cosine_distance` custom TypeDecorator pe kaam nahi karta tha, sirf Postgres tests ne pakda. Fix: `<=>` operator + typed bindparam. Isliye CI dono DBs pe chalta hai |
+| What is RAG, and when is it better than fine-tuning? | The section above, then your example: "manuals change + citations needed → RAG" |
+| How did you choose the chunk size? | Section-aware 800/150 → your eval table → trade-off |
+| How do you catch hallucinations? | 5 layers: gate, prompt contract, citation filter, eval, refusal test |
+| How did you handle Hinglish? | Problem found by eval (52.6% false refusals) → normalization → dev/test split → 5.3% |
+| Why pgvector? | One DB, filters + joins, HNSW, simple ops. Also say when you would switch |
+| Why is accuracy misleading? | 96.6% baseline example → recall/PR-AUC → threshold trade-off |
+| What if you had 10x users? | Ingestion on a Redis queue; several API workers (stateless JWT); Postgres full-text (tsvector) instead of the BM25 cache; embedding cache; semantic cache for LLM answers; a read replica for analytics; rate limiting; Langfuse for cost per tenant |
+| What was the hardest bug? | **Tell your own real bug.** An example from this build: pgvector `cosine_distance` did not work on a custom TypeDecorator, and only the Postgres tests caught it. Fix: the `<=>` operator with a typed bindparam. That is why CI runs on both databases |
 
-## Mentor se poochne wale sawal
-- Meri team aur project kya hoga?
-- Joining se pehle kya padhun?
-- Team ka tech stack aur code review process kya hai?
-- Intern se pehle mahine me kya expect karte hain?
+## Questions to ask a mentor or interviewer
+- What will my team and project be?
+- What should I study before joining?
+- What is the team's tech stack and code review process?
+- What do you expect from an intern in the first month?

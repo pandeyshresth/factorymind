@@ -1,20 +1,20 @@
 """RAG evaluation harness.
 
-Usage (backend/ folder se, DB seeded hona chahiye):
+Usage (from the backend/ folder, with a seeded DB):
     python ../evals/run_eval.py                 # current settings
     python ../evals/run_eval.py --top-k 3 --out ../evals/results/baseline.json
 
 Metrics:
-- hit_rate@k      : expected section top-k retrieved chunks me aaya? (retrieval quality)
-- top1_accuracy   : pehla chunk hi sahi section ka?
-- answer_cited_ok : answer ka pehla citation sahi section ka?
-- refusal_accuracy: out-of-scope sawalon pe "mujhe nahi pata" bola?
-- false_refusal   : in-scope sawal pe galat refusal
-- faithfulness    : answer ke har bullet ka text cited chunk(s) me grounded? (token overlap >= 0.6)
-- latency p50/p95 aur LLM cost (llm_traces se)
+- hit_rate@k      : is the expected section among the top-k retrieved chunks? (retrieval quality)
+- top1_accuracy   : is the first chunk from the right section?
+- answer_cited_ok : is the answer's first citation from the right section?
+- refusal_accuracy: did it say "I don't know" to out-of-scope questions?
+- false_refusal   : wrong refusals on in-scope questions
+- faithfulness    : is every bullet of the answer grounded in the cited chunk(s)? (token overlap >= 0.6)
+- latency p50/p95 and LLM cost (from llm_traces)
 
-Ragas bhi use kar sakte ho (LLM-judge faithfulness/answer relevancy) jab LLM key ho —
-ye script bina key ke bhi kaam karti hai, isliye CI me chal sakti hai.
+You can also use Ragas (LLM-judge faithfulness / answer relevancy) when you have an LLM key.
+This script works without a key, so it can run in CI.
 """
 import argparse
 import json

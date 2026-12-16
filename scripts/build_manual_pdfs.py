@@ -1,8 +1,8 @@
-"""Sample markdown manuals ko PDF banao (PDF ingestion + page citations test karne ke liye).
+"""Convert the sample markdown manuals to PDF (to test PDF ingestion and page citations).
 
     pip install reportlab
     python scripts/build_manual_pdfs.py      # -> data/manuals/pdf/*.pdf
-Phir Manuals page se admin login karke upload karo.
+Then log in as admin and upload them from the Manuals page.
 """
 import re
 from pathlib import Path

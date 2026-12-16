@@ -165,9 +165,9 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_work_orders_incident_id'), 'work_orders', ['incident_id'], unique=False)
     # ### end Alembic commands ###
-    # HNSW index: cosine distance ke liye fast approximate nearest-neighbour search
+    # HNSW index: fast approximate nearest-neighbour search for cosine distance
     op.execute("CREATE INDEX IF NOT EXISTS ix_chunks_embedding_hnsw ON chunks USING hnsw (embedding vector_cosine_ops)")
-    # Ask-your-data ke liye read-only role (password .env / secrets se set karo)
+    # Read-only role for Ask-your-data (set the password from .env / secrets)
     op.execute("""
     DO $$
     BEGIN

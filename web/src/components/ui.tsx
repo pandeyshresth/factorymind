@@ -45,7 +45,7 @@ export function Citations({ items }: { items: Citation[] }) {
 export const fmt = (iso?: string | null) => (iso ? new Date(iso + (iso.endsWith("Z") ? "" : "Z")).toLocaleString() : "—");
 export const Pill = ({ v }: { v: string }) => <span className={`pill ${v}`}>{v.replace(/_/g, " ")}</span>;
 
-// LLM/offline answers me halka markdown hota hai: **bold** aur "- " bullets
+// LLM/offline answers contain light markdown: **bold** and "- " bullets
 export function AnswerText({ text }: { text: string }) {
   return (
     <div>

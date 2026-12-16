@@ -1,11 +1,11 @@
 # ◆ FactoryMind — AI Maintenance Copilot + Analytics Platform
 
-Jab koi machine kharab hoti hai to technician manuals aur purane records me jawab dhundta rehta hai, aur utni der downtime badhta rehta hai. FactoryMind me technician text ya voice se problem batata hai. AI uploaded manuals se **wajah aur fix page citation ke saath** deta hai. Ek agent **work order draft** karta hai jo **supervisor ke approve karne ke baad hi** aage badhta hai. Dashboard par **downtime, MTTR, MTBF, Pareto** aur **ML failure risk (SHAP explanation ke saath)** dikhta hai.
+When a machine breaks down, technicians lose time searching manuals and old records while the downtime keeps growing. In FactoryMind, a technician describes the problem by text or voice, in **English or Hinglish**. The AI answers from the uploaded manuals with the **cause and fix, plus page citations**. An agent drafts a **work order** that moves forward **only after a supervisor approves it**. The dashboard shows **downtime, MTTR, MTBF, Pareto** and **ML failure risk (with SHAP explanations)**.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
 ```
-Sensor risk ↑ → manual se fix (RAG) → agent work order draft → supervisor approve → technician repair → dashboard update
+Sensor risk ↑ → fix from the manual (RAG) → agent work order draft → supervisor approve → technician repair → dashboard update
 ```
 
 | | |
@@ -15,7 +15,7 @@ Sensor risk ↑ → manual se fix (RAG) → agent work order draft → superviso
 | **Data** | PostgreSQL + pgvector (HNSW index) · read-only DB role for Ask-your-data · SQLite for quick local runs |
 | **ML** | Logistic regression baseline → XGBoost · TreeSHAP explanations · leakage-safe features |
 | **Frontend** | React + TypeScript + Recharts (supervisor/admin) · Flutter (technician) |
-| **Ops** | Docker Compose · GitHub Actions CI (SQLite **and** Postgres) · pytest (37 tests) · ruff · RAG eval harness · LLM cost/latency traces |
+| **Ops** | Docker Compose · GitHub Actions CI (SQLite **and** Postgres) · pytest (43 tests) · ruff · RAG eval harness · LLM cost/latency traces |
 
 ---
 
@@ -72,7 +72,7 @@ Over a few minutes, CNC-03's risk goes up and an alert appears. On the dashboard
 
 | Module | What's built | Priority |
 |---|---|---|
-| **RAG** | Upload (PDF/MD/TXT) → section-aware chunking → embeddings → hybrid search (BM25 + vector, RRF) → answers with **[n] citations (doc, page, section)** → **refusal** ("mujhe nahi pata") when the manuals don't cover the question | Must ✅ |
+| **RAG** | Upload (PDF/MD/TXT) → section-aware chunking → embeddings → Hinglish query normalization → hybrid search (BM25 + vector, RRF) → answers with **[n] citations (doc, page, section)** → **refusal** ("I don't know") when the manuals don't cover the question | Must ✅ |
 | **Agent** | LangGraph: `load_incident → check_history → search_manual → diagnose → draft_work_order`. Status stays `pending_approval` until a supervisor approves | Must ✅ |
 | **Apps** | JWT login, roles (technician < supervisor < admin), React dashboard, Flutter app | Must ✅ |
 | **Analytics** | Downtime trend, MTTR, MTBF, availability, Pareto (80/20) | Must ✅ |
@@ -92,15 +92,27 @@ Over a few minutes, CNC-03's risk goes up and an alert appears. On the dashboard
 
 ## 4. Measured results
 
-**RAG eval:** `python ../evals/run_eval.py --top-k 3` (60 questions: 48 in-scope, 12 out-of-scope)
+**RAG eval:** three question sets, all with `--top-k 3`, offline mode + hashing embeddings.
 
-| Config | Hit@3 | Top-1 | Refusal acc. | False refusal | Faithfulness | p50 latency |
+| Set | Questions | Hit@3 | Top-1 | Refusal acc. | False refusal | Faithfulness |
 |---|---|---|---|---|---|---|
-| offline + hashing embeddings | 100% | 93.8% | 91.7% | 4.2% | 94.9% | <1 ms |
-| offline + hashing, **field-style set** (44 Hinglish/vague questions) | 94.7% | 71.1% | 66.7% | **52.6%** | 100% | <1 ms |
-| *your run with LLM + OpenAI embeddings* | | | | | | |
+| Original (`questions.jsonl`) | 48 in-scope + 12 out-of-scope | 100% | 95.8% | 91.7% | 0.0% | 95.1% |
+| Dev, used for tuning (`questions_dev.jsonl`) | 33 + 7, Hinglish | 100% | 90.9% | 100% | 0.0% | 95.4% |
+| **Held-out field set** (`questions_field.jsonl`) | 38 + 6, Hinglish, no fault codes | 94.7% | **92.1%** | **83.3%** | **5.3%** | 98.5% |
 
-> ⚠ Honest caveat: the first 60 questions and the manuals were written together, so those numbers are optimistic. The **field-style set** (`evals/questions_field.jsonl`: 38 in-scope + 6 out-of-scope, phrased like a technician on the floor, mostly Hinglish, no fault codes) shows the real weakness: retrieval still finds the right section (Hit@3 94.7%), but the relevance threshold refuses half of the valid Hinglish questions, because hashing embeddings only match exact words. Next fix: multilingual embeddings / an LLM, then re-tune `min_relevance` on a separate validation set (not on this test set). Run it with `python ../evals/run_eval.py --top-k 3 --questions ../evals/questions_field.jsonl`. Failures are listed in `evals/results/*.json`.
+Latency is about 1 ms per query and LLM cost is $0 in offline mode.
+
+**Fixing Hinglish questions (before → after on the held-out field set):**
+
+| Metric | Before | After |
+|---|---|---|
+| False refusal (valid question answered with "I don't know") | 52.6% | **5.3%** |
+| Top-1 accuracy | 71.1% | **92.1%** |
+| Refusal accuracy (off-topic questions) | 66.7% | **83.3%** |
+
+The problem: technicians type romanized Hindi ("tel garam ho raha hai") while the manuals are English, and exact-word search cannot match them. The fix, in `backend/app/rag/query_normalize.py`: drop Hinglish filler words, expand Hinglish content words into English maintenance terms (garam → hot / overheat / heat), and count coverage per original word in the refusal check, ignoring machine names. All tuning was done on the dev set only. The field set was measured once at the end.
+
+> ⚠ Honest caveats: all three question sets were written by the project author, and the original set was written together with the manuals, so real-world numbers will be lower. The 5 remaining field-set failures are genuine meaning gaps (e.g. "endmill kitne minute" vs "tool life 200 minutes") that keyword methods cannot close; multilingual or LLM embeddings are the next step. Collect real technician questions and re-measure. Reproduce with `python ../evals/run_eval.py --top-k 3 --questions ../evals/questions_field.jsonl`; failures are listed in `evals/results/*.json`.
 
 **Failure model** (real **UCI AI4I 2020** data, 10k rows, 3.39% failures, stratified 70/15/15 split, threshold tuned on validation, numbers on the 1,500-row test set):
 
@@ -120,17 +132,17 @@ factorymind/
   backend/app/
     api/          REST endpoints (auth, documents+chat, incidents+work orders, machines/sensors/alerts, analytics)
     agents/       LangGraph maintenance agent
-    rag/          chunking, embeddings, ingest (+injection guard), hybrid retrieve, grounded answer
+    rag/          chunking, embeddings, ingest (+injection guard), Hinglish normalization, hybrid retrieve, grounded answer
     analytics/    MTTR/MTBF/Pareto, alerts + anomaly, Ask-your-data (safe text-to-SQL)
     ml/           features (leak-safe), train (baseline + XGBoost), predict (+SHAP)
     llm/          provider-agnostic client + cost/latency tracing
     db/ core/     models, session, config, security, role deps
     seed.py       demo data
   backend/migrations/   Alembic (pgvector extension, HNSW index, read-only role)
-  backend/tests/        37 pytest tests
+  backend/tests/        43 pytest tests
   web/                  React dashboard
   mobile/               Flutter technician app
-  evals/                questions.jsonl + run_eval.py
+  evals/                questions*.jsonl (original, dev, held-out field) + run_eval.py
   data/manuals/         sample manuals (written for this demo)
   scripts/              sensor simulator, AI4I download, manual → PDF
   docs/                 architecture, learning guide, demo script
@@ -155,7 +167,7 @@ Full interactive docs: http://localhost:8000/docs
 
 ## 7. What's next (honest list)
 - Real manuals (check their licence) plus real eval questions from technicians
-- Better embeddings (OpenAI / bge-small) and measuring the improvement over hashing
+- Better embeddings (OpenAI / multilingual bge-m3) and measuring the improvement over hashing + Hinglish normalization
 - Ingestion via a Redis queue worker (currently FastAPI BackgroundTasks; Redis is in compose but unused)
 - Langfuse tracing (the `llm_traces` table does basic latency/cost tracking today)
 - Whisper on the server, photo diagnosis, refresh tokens / httpOnly cookies, rate limiting

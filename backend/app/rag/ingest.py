@@ -15,7 +15,7 @@ log = logging.getLogger(__name__)
 
 ALLOWED_EXT = {".pdf", ".txt", ".md"}
 
-# Manual ke andar chhupe "instructions" (prompt injection) pakadne ke patterns
+# Patterns that catch "instructions" hidden inside a manual (prompt injection)
 INJECTION_PATTERNS = re.compile(
     r"(ignore (all |any )?(previous|prior|above) instructions|disregard (the )?(system|previous)|"
     r"you are now|system prompt|reveal (your|the) (prompt|instructions)|act as an? |"
@@ -30,12 +30,12 @@ def extract_pages(path: Path) -> list[str]:
         reader = PdfReader(str(path))
         return [(p.extract_text() or "") for p in reader.pages]
     text = path.read_text(encoding="utf-8", errors="ignore")
-    # Text manuals me form-feed (\f) ya "<!-- page -->" ko page break maano
+    # In text manuals, treat form-feed (\f) or "<!-- page -->" as a page break
     return [p for p in re.split(r"\f|<!--\s*page\s*-->", text)]
 
 
 def neutralize_injection(text: str) -> tuple[str, bool]:
-    """Suspicious lines ko hata kar marker lagao. Original file waise hi rehti hai."""
+    """Replace suspicious lines with a marker. The original file is left unchanged."""
     flagged = False
     clean_lines = []
     for line in text.split("\n"):
@@ -52,7 +52,7 @@ def ingest_document(db: Session, doc: Document, path: Path) -> int:
     try:
         pages = extract_pages(path)
         if not any(p.strip() for p in pages):
-            raise ValueError("No extractable text (scanned PDF? OCR chahiye)")
+            raise ValueError("No extractable text (scanned PDF? OCR is needed)")
         chunks = chunk_pages(pages, s.chunk_size, s.chunk_overlap)
         flagged_count = 0
         cleaned = []

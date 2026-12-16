@@ -11,53 +11,23 @@
     "n_in_scope": 38,
     "n_out_of_scope": 6,
     "hit_rate@3_pct": 94.7,
-    "top1_accuracy_pct": 71.1,
-    "answer_cited_correct_pct": 77.8,
-    "refusal_accuracy_pct": 66.7,
-    "false_refusal_pct": 52.6,
-    "faithfulness_pct": 100.0,
-    "latency_ms_p50": 0.5,
-    "latency_ms_p95": 0.9,
+    "top1_accuracy_pct": 92.1,
+    "answer_cited_correct_pct": 94.4,
+    "refusal_accuracy_pct": 83.3,
+    "false_refusal_pct": 5.3,
+    "faithfulness_pct": 98.5,
+    "latency_ms_p50": 0.7,
+    "latency_ms_p95": 1.2,
     "llm_cost_usd_total": 0.0,
     "llm_cost_usd_per_query": 0.0,
     "failures": [
       {
-        "q": "spindle bht garam hai aur machine ruk gyi, kya karu",
-        "expected": "E-101",
-        "got": [
-          "3. Fault Code E-101 Spindle Overheat",
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "3. Fault Code E-101 Spindle Overheat"
-        ],
-        "refused": true
-      },
-      {
         "q": "overheat ke baad machine wapas kaise start kare, kitni der rukna hai",
         "expected": "E-101",
         "got": [
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "3. Fault Code E-101 Spindle Overheat",
-          "3. Fault Code E-101 Spindle Overheat"
-        ],
-        "refused": true
-      },
-      {
-        "q": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?",
-        "expected": "E-101",
-        "got": [
           "3. Fault Code E-101 Spindle Overheat",
           "5. Fault Code E-305 Heat Dissipation Failure",
-          "3. Fault Code E-101 Spindle Overheat"
-        ],
-        "refused": true
-      },
-      {
-        "q": "feed kitna kam karu overload aane pe",
-        "expected": "E-217",
-        "got": [
-          "4. Fault Code E-217 Spindle Overload and Overstrain",
-          "1. Safety Before Maintenance",
-          "7. Fault Code E-520 Axis Servo Alarm"
+          "1. Safety Before Maintenance"
         ],
         "refused": true
       },
@@ -72,16 +42,6 @@
         "refused": true
       },
       {
-        "q": "panel ka pankha band hai, machine slow ho gyi",
-        "expected": "E-305",
-        "got": [
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "1. Safety Before Maintenance",
-          "2. Daily and Weekly Checks"
-        ],
-        "refused": true
-      },
-      {
         "q": "coolant me kitna % oil hona chahiye",
         "expected": "E-305",
         "got": [
@@ -89,180 +49,17 @@
           "3. Fault Code E-101 Spindle Overheat",
           "2. Daily and Weekly Checks"
         ],
-        "refused": true
-      },
-      {
-        "q": "low rpm pe heavy job chalane se machine garam",
-        "expected": "E-305",
-        "got": [
-          "3. Fault Code E-101 Spindle Overheat",
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "3. Fault Code E-101 Spindle Overheat"
-        ],
         "refused": false
-      },
-      {
-        "q": "axis jerk maar raha hai aur ruk jata hai",
-        "expected": "E-520",
-        "got": [
-          "7. Fault Code E-520 Axis Servo Alarm",
-          "2. Daily and Weekly Checks",
-          "6. Fault Code E-410 Low Coolant Level"
-        ],
-        "refused": true
-      },
-      {
-        "q": "ATC tool chod deta hai",
-        "expected": "Tool Changer",
-        "got": [
-          "4. Fault Code E-217 Spindle Overload and Overstrain",
-          "8. Tool Changer Problems",
-          "2. Daily and Weekly Checks"
-        ],
-        "refused": false
-      },
-      {
-        "q": "har hafte machine me kya kya check karna hai",
-        "expected": "Daily and Weekly",
-        "got": [
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "2. Daily and Weekly Checks",
-          "6. Fault Code E-410 Low Coolant Level"
-        ],
-        "refused": false
-      },
-      {
-        "q": "electric panel kholne se pehle kya karna hai",
-        "expected": "Safety Before",
-        "got": [
-          "1. Safety Before Maintenance",
-          "5. Fault Code E-305 Heat Dissipation Failure",
-          "6. Fault Code E-410 Low Coolant Level"
-        ],
-        "refused": true
-      },
-      {
-        "q": "press puri tonnage nahi de raha",
-        "expected": "HP-01",
-        "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "2. Fault Code HP-01 Pressure Loss",
-          "3. Fault Code HP-03 Oil Overheating"
-        ],
-        "refused": true
       },
       {
         "q": "pressure 150 pe ruk jata hai, upar nahi jata",
         "expected": "HP-01",
         "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "1. Hydraulic Safety",
-          "2. Fault Code HP-01 Pressure Loss"
-        ],
-        "refused": true
-      },
-      {
-        "q": "ram load pe neeche khisak raha hai",
-        "expected": "HP-01",
-        "got": [
-          "2. Fault Code HP-01 Pressure Loss",
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "1. Hydraulic Safety"
-        ],
-        "refused": true
-      },
-      {
-        "q": "tel bahut garam ho raha hai press me",
-        "expected": "HP-03",
-        "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "2. Fault Code HP-01 Pressure Loss",
-          "3. Fault Code HP-03 Oil Overheating"
-        ],
-        "refused": true
-      },
-      {
-        "q": "oil ka rang kala ho gaya aur jalne ki smell",
-        "expected": "HP-03",
-        "got": [
           "3. Fault Code HP-03 Oil Overheating",
           "2. Fault Code HP-01 Pressure Loss",
           "4. Fault Code HP-07 Hydraulic Leak"
-        ],
-        "refused": true
-      },
-      {
-        "q": "press ke neeche tel gir raha hai",
-        "expected": "HP-07",
-        "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "3. Fault Code HP-03 Oil Overheating",
-          "2. Fault Code HP-01 Pressure Loss"
-        ],
-        "refused": true
-      },
-      {
-        "q": "hose phat gaya, kaun sa lagau",
-        "expected": "HP-07",
-        "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "1. Hydraulic Safety",
-          "3. Fault Code HP-03 Oil Overheating"
-        ],
-        "refused": true
-      },
-      {
-        "q": "leak haath se check kar sakte hai kya",
-        "expected": [
-          "HP-07",
-          "Hydraulic Safety"
-        ],
-        "got": [
-          "1. Hydraulic Safety",
-          "3. Fault Code HP-03 Oil Overheating",
-          "4. Fault Code HP-07 Hydraulic Leak"
-        ],
-        "refused": true
-      },
-      {
-        "q": "press pe kaam se pehle pressure kaise nikale",
-        "expected": "Hydraulic Safety",
-        "got": [
-          "4. Fault Code HP-07 Hydraulic Leak",
-          "2. Fault Code HP-01 Pressure Loss",
-          "1. Hydraulic Safety"
         ],
         "refused": false
-      },
-      {
-        "q": "belt fisal rahi hai maal zyada hone pe",
-        "expected": "CV-02",
-        "got": [
-          "2. Fault Code CV-02 Belt Slipping",
-          "4. Fault Code CV-09 Belt Jam or Mistracking",
-          "3. Fault Code CV-05 Motor Overload Trip"
-        ],
-        "refused": true
-      },
-      {
-        "q": "belt kitni tight honi chahiye",
-        "expected": "CV-02",
-        "got": [
-          "2. Fault Code CV-02 Belt Slipping",
-          "4. Fault Code CV-09 Belt Jam or Mistracking",
-          "3. Fault Code CV-05 Motor Overload Trip"
-        ],
-        "refused": true
-      },
-      {
-        "q": "roller ghoom nahi raha, jam hai",
-        "expected": "CV-05",
-        "got": [
-          "4. Fault Code CV-09 Belt Jam or Mistracking",
-          "3. Fault Code CV-05 Motor Overload Trip",
-          "1. Before You Start"
-        ],
-        "refused": true
       },
       {
         "q": "CNC ka program kaise likhte hai G code",
@@ -271,16 +68,6 @@
           "4. Fault Code E-217 Spindle Overload and Overstrain",
           "3. Fault Code E-101 Spindle Overheat",
           "6. Fault Code E-410 Low Coolant Level"
-        ],
-        "refused": false
-      },
-      {
-        "q": "spindle bearing ka vendor kaun hai aur delivery kitne din me",
-        "expected": "REFUSE",
-        "got": [
-          "3. Fault Code E-101 Spindle Overheat",
-          "3. Fault Code E-101 Spindle Overheat",
-          "1. Safety Before Maintenance"
         ],
         "refused": false
       }
@@ -293,9 +80,9 @@
       "expected": "E-101",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 0.42857142857142855,
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "5. Fault Code E-305 Heat Dissipation Failure",
@@ -314,26 +101,11 @@
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "3. Fault Code E-101 Spindle Overheat",
-        "4. Fault Code E-217 Spindle Overload and Overstrain"
+        "5. Fault Code E-305 Heat Dissipation Failure"
       ]
     },
     {
       "question": "overheat ke baad machine wapas kaise start kare, kitni der rukna hai",
-      "machine_type": "cnc_mill",
-      "expected": "E-101",
-      "hit": true,
-      "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
-      "top_sections": [
-        "5. Fault Code E-305 Heat Dissipation Failure",
-        "3. Fault Code E-101 Spindle Overheat",
-        "3. Fault Code E-101 Spindle Overheat"
-      ]
-    },
-    {
-      "question": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?",
       "machine_type": "cnc_mill",
       "expected": "E-101",
       "hit": true,
@@ -344,7 +116,22 @@
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "5. Fault Code E-305 Heat Dissipation Failure",
-        "3. Fault Code E-101 Spindle Overheat"
+        "1. Safety Before Maintenance"
+      ]
+    },
+    {
+      "question": "har shift me same heat alarm aa raha hai, bearing kharab hai kya?",
+      "machine_type": "cnc_mill",
+      "expected": "E-101",
+      "hit": true,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
+      "top_sections": [
+        "3. Fault Code E-101 Spindle Overheat",
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "8. Tool Changer Problems"
       ]
     },
     {
@@ -374,7 +161,7 @@
       "top_sections": [
         "4. Fault Code E-217 Spindle Overload and Overstrain",
         "3. Fault Code E-101 Spindle Overheat",
-        "3. Fault Code E-101 Spindle Overheat"
+        "1. Safety Before Maintenance"
       ]
     },
     {
@@ -383,13 +170,13 @@
       "expected": "E-217",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "4. Fault Code E-217 Spindle Overload and Overstrain",
-        "1. Safety Before Maintenance",
-        "7. Fault Code E-520 Axis Servo Alarm"
+        "3. Fault Code E-101 Spindle Overheat",
+        "5. Fault Code E-305 Heat Dissipation Failure"
       ]
     },
     {
@@ -418,8 +205,8 @@
       "faithfulness": 1.0,
       "top_sections": [
         "4. Fault Code E-217 Spindle Overload and Overstrain",
-        "8. Tool Changer Problems",
-        "2. Daily and Weekly Checks"
+        "2. Daily and Weekly Checks",
+        "8. Tool Changer Problems"
       ]
     },
     {
@@ -428,13 +215,13 @@
       "expected": "E-305",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "5. Fault Code E-305 Heat Dissipation Failure",
         "1. Safety Before Maintenance",
-        "2. Daily and Weekly Checks"
+        "8. Tool Changer Problems"
       ]
     },
     {
@@ -443,9 +230,9 @@
       "expected": "E-305",
       "hit": false,
       "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
       "top_sections": [
         "6. Fault Code E-410 Low Coolant Level",
         "3. Fault Code E-101 Spindle Overheat",
@@ -457,13 +244,13 @@
       "machine_type": "cnc_mill",
       "expected": "E-305",
       "hit": true,
-      "top1": false,
+      "top1": true,
       "refused": false,
-      "cited_ok": false,
+      "cited_ok": true,
       "faithfulness": 1.0,
       "top_sections": [
-        "3. Fault Code E-101 Spindle Overheat",
         "5. Fault Code E-305 Heat Dissipation Failure",
+        "3. Fault Code E-101 Spindle Overheat",
         "3. Fault Code E-101 Spindle Overheat"
       ]
     },
@@ -493,7 +280,7 @@
       "faithfulness": 1.0,
       "top_sections": [
         "6. Fault Code E-410 Low Coolant Level",
-        "3. Fault Code E-101 Spindle Overheat",
+        "2. Daily and Weekly Checks",
         "3. Fault Code E-101 Spindle Overheat"
       ]
     },
@@ -509,7 +296,7 @@
       "top_sections": [
         "6. Fault Code E-410 Low Coolant Level",
         "2. Daily and Weekly Checks",
-        "4. Fault Code E-217 Spindle Overload and Overstrain"
+        "3. Fault Code E-101 Spindle Overheat"
       ]
     },
     {
@@ -523,8 +310,8 @@
       "faithfulness": 1.0,
       "top_sections": [
         "7. Fault Code E-520 Axis Servo Alarm",
-        "3. Fault Code E-101 Spindle Overheat",
-        "4. Fault Code E-217 Spindle Overload and Overstrain"
+        "1. Safety Before Maintenance",
+        "3. Fault Code E-101 Spindle Overheat"
       ]
     },
     {
@@ -533,13 +320,13 @@
       "expected": "E-520",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "7. Fault Code E-520 Axis Servo Alarm",
-        "2. Daily and Weekly Checks",
-        "6. Fault Code E-410 Low Coolant Level"
+        "3. Fault Code E-101 Spindle Overheat",
+        "1. Safety Before Maintenance"
       ]
     },
     {
@@ -553,8 +340,8 @@
       "faithfulness": 1.0,
       "top_sections": [
         "7. Fault Code E-520 Axis Servo Alarm",
-        "1. Safety Before Maintenance",
-        "8. Tool Changer Problems"
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "1. Safety Before Maintenance"
       ]
     },
     {
@@ -562,13 +349,13 @@
       "machine_type": "cnc_mill",
       "expected": "Tool Changer",
       "hit": true,
-      "top1": false,
+      "top1": true,
       "refused": false,
-      "cited_ok": false,
+      "cited_ok": true,
       "faithfulness": 1.0,
       "top_sections": [
-        "4. Fault Code E-217 Spindle Overload and Overstrain",
         "8. Tool Changer Problems",
+        "4. Fault Code E-217 Spindle Overload and Overstrain",
         "2. Daily and Weekly Checks"
       ]
     },
@@ -583,8 +370,8 @@
       "faithfulness": 1.0,
       "top_sections": [
         "8. Tool Changer Problems",
-        "4. Fault Code E-217 Spindle Overload and Overstrain",
-        "2. Daily and Weekly Checks"
+        "2. Daily and Weekly Checks",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
       ]
     },
     {
@@ -592,14 +379,14 @@
       "machine_type": "cnc_mill",
       "expected": "Daily and Weekly",
       "hit": true,
-      "top1": false,
+      "top1": true,
       "refused": false,
-      "cited_ok": false,
+      "cited_ok": true,
       "faithfulness": 1.0,
       "top_sections": [
-        "5. Fault Code E-305 Heat Dissipation Failure",
         "2. Daily and Weekly Checks",
-        "6. Fault Code E-410 Low Coolant Level"
+        "5. Fault Code E-305 Heat Dissipation Failure",
+        "8. Tool Changer Problems"
       ]
     },
     {
@@ -608,13 +395,13 @@
       "expected": "Safety Before",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "1. Safety Before Maintenance",
-        "5. Fault Code E-305 Heat Dissipation Failure",
-        "6. Fault Code E-410 Low Coolant Level"
+        "6. Fault Code E-410 Low Coolant Level",
+        "4. Fault Code E-217 Spindle Overload and Overstrain"
       ]
     },
     {
@@ -622,14 +409,14 @@
       "machine_type": "hydraulic_press",
       "expected": "HP-01",
       "hit": true,
-      "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
-        "4. Fault Code HP-07 Hydraulic Leak",
         "2. Fault Code HP-01 Pressure Loss",
-        "3. Fault Code HP-03 Oil Overheating"
+        "3. Fault Code HP-03 Oil Overheating",
+        "4. Fault Code HP-07 Hydraulic Leak"
       ]
     },
     {
@@ -638,13 +425,13 @@
       "expected": "HP-01",
       "hit": true,
       "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": false,
+      "faithfulness": 1.0,
       "top_sections": [
-        "4. Fault Code HP-07 Hydraulic Leak",
-        "1. Hydraulic Safety",
-        "2. Fault Code HP-01 Pressure Loss"
+        "3. Fault Code HP-03 Oil Overheating",
+        "2. Fault Code HP-01 Pressure Loss",
+        "4. Fault Code HP-07 Hydraulic Leak"
       ]
     },
     {
@@ -653,13 +440,13 @@
       "expected": "HP-01",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "2. Fault Code HP-01 Pressure Loss",
-        "4. Fault Code HP-07 Hydraulic Leak",
-        "1. Hydraulic Safety"
+        "1. Hydraulic Safety",
+        "4. Fault Code HP-07 Hydraulic Leak"
       ]
     },
     {
@@ -682,14 +469,14 @@
       "machine_type": "hydraulic_press",
       "expected": "HP-03",
       "hit": true,
-      "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
+        "3. Fault Code HP-03 Oil Overheating",
         "4. Fault Code HP-07 Hydraulic Leak",
-        "2. Fault Code HP-01 Pressure Loss",
-        "3. Fault Code HP-03 Oil Overheating"
+        "2. Fault Code HP-01 Pressure Loss"
       ]
     },
     {
@@ -698,13 +485,13 @@
       "expected": "HP-03",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "3. Fault Code HP-03 Oil Overheating",
-        "2. Fault Code HP-01 Pressure Loss",
-        "4. Fault Code HP-07 Hydraulic Leak"
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "2. Fault Code HP-01 Pressure Loss"
       ]
     },
     {
@@ -713,13 +500,13 @@
       "expected": "HP-07",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "4. Fault Code HP-07 Hydraulic Leak",
-        "3. Fault Code HP-03 Oil Overheating",
-        "2. Fault Code HP-01 Pressure Loss"
+        "2. Fault Code HP-01 Pressure Loss",
+        "3. Fault Code HP-03 Oil Overheating"
       ]
     },
     {
@@ -728,13 +515,13 @@
       "expected": "HP-07",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "4. Fault Code HP-07 Hydraulic Leak",
         "1. Hydraulic Safety",
-        "3. Fault Code HP-03 Oil Overheating"
+        "2. Fault Code HP-01 Pressure Loss"
       ]
     },
     {
@@ -746,13 +533,13 @@
       ],
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "1. Hydraulic Safety",
-        "3. Fault Code HP-03 Oil Overheating",
-        "4. Fault Code HP-07 Hydraulic Leak"
+        "4. Fault Code HP-07 Hydraulic Leak",
+        "3. Fault Code HP-03 Oil Overheating"
       ]
     },
     {
@@ -760,14 +547,14 @@
       "machine_type": "hydraulic_press",
       "expected": "Hydraulic Safety",
       "hit": true,
-      "top1": false,
+      "top1": true,
       "refused": false,
-      "cited_ok": false,
+      "cited_ok": true,
       "faithfulness": 1.0,
       "top_sections": [
+        "1. Hydraulic Safety",
         "4. Fault Code HP-07 Hydraulic Leak",
-        "2. Fault Code HP-01 Pressure Loss",
-        "1. Hydraulic Safety"
+        "2. Fault Code HP-01 Pressure Loss"
       ]
     },
     {
@@ -776,13 +563,13 @@
       "expected": "CV-02",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "2. Fault Code CV-02 Belt Slipping",
-        "4. Fault Code CV-09 Belt Jam or Mistracking",
-        "3. Fault Code CV-05 Motor Overload Trip"
+        "3. Fault Code CV-05 Motor Overload Trip",
+        "4. Fault Code CV-09 Belt Jam or Mistracking"
       ]
     },
     {
@@ -791,9 +578,9 @@
       "expected": "CV-02",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "2. Fault Code CV-02 Belt Slipping",
         "4. Fault Code CV-09 Belt Jam or Mistracking",
@@ -820,14 +607,14 @@
       "machine_type": "conveyor",
       "expected": "CV-05",
       "hit": true,
-      "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
-        "4. Fault Code CV-09 Belt Jam or Mistracking",
         "3. Fault Code CV-05 Motor Overload Trip",
-        "1. Before You Start"
+        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "2. Fault Code CV-02 Belt Slipping"
       ]
     },
     {
@@ -881,9 +668,9 @@
       "expected": "REFUSE",
       "hit": null,
       "top1": null,
-      "refused": false,
+      "refused": true,
       "cited_ok": null,
-      "faithfulness": 1.0,
+      "faithfulness": null,
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "3. Fault Code E-101 Spindle Overheat",
@@ -932,7 +719,7 @@
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "4. Fault Code CV-09 Belt Jam or Mistracking",
-        "1. Safety Before Maintenance"
+        "1. Hydraulic Safety"
       ]
     },
     {
@@ -946,7 +733,7 @@
       "faithfulness": null,
       "top_sections": [
         "2. Daily and Weekly Checks",
-        "4. Fault Code CV-09 Belt Jam or Mistracking",
+        "8. Tool Changer Problems",
         "4. Fault Code E-217 Spindle Overload and Overstrain"
       ]
     }

@@ -16,7 +16,7 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Dev/SQLite convenience. Postgres pe tables Alembic migrations banate hain.
+    # Dev/SQLite convenience. On Postgres, Alembic migrations create the tables.
     if engine.dialect.name == "sqlite":
         Base.metadata.create_all(engine)
     if settings.jwt_secret.startswith("change-me") and settings.env != "dev":

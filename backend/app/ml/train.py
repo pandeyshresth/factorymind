@@ -1,13 +1,13 @@
 """Train failure-prediction models.
 
-Usage (backend/ folder se):
+Usage (from the backend/ folder):
     python -m app.ml.train --data ../data/ai4i2020.csv      # real UCI data
     python -m app.ml.train --synthetic                       # offline fallback
 
-Steps: stratified 70/15/15 split -> logistic regression baseline -> XGBoost (class imbalance ke
-liye scale_pos_weight) -> validation set pe threshold tune (best F1) -> test set pe final report.
-Accuracy ke saath "sab ko no-failure bolo" baseline bhi report hota hai, taaki dikhe ki
-imbalanced data me accuracy kaise dhokha deti hai.
+Steps: stratified 70/15/15 split -> logistic regression baseline -> XGBoost (scale_pos_weight for
+class imbalance) -> threshold tuned on the validation set (best F1) -> final report on the test set.
+An "always predict no failure" baseline is reported next to accuracy, to show how misleading
+accuracy is on imbalanced data.
 """
 import argparse
 import json
@@ -79,7 +79,7 @@ def main(data: str | None, synthetic: bool, out_dir: str) -> dict:
     xgb_thr = best_threshold(y_va, model.predict_proba(X_va)[:, 1])
     xgb_test = metrics(y_te, model.predict_proba(X_te)[:, 1], xgb_thr)
 
-    # Global importance = mean |SHAP| (XGBoost ka built-in TreeSHAP)
+    # Global importance = mean |SHAP| (XGBoost's built-in TreeSHAP)
     contribs = model.get_booster().predict(xgb.DMatrix(X_te, feature_names=FEATURES), pred_contribs=True)
     imp = np.abs(contribs[:, :-1]).mean(axis=0)
     importance = sorted(({"feature": f, "mean_abs_shap": round(float(v), 4)} for f, v in zip(FEATURES, imp)),

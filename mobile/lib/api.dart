@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Android emulator se host machine = 10.0.2.2. Real phone pe apne laptop ka LAN IP do:
+/// From the Android emulator the host machine is 10.0.2.2. On a real phone, use your laptop's LAN IP:
 ///   flutter run --dart-define=API_URL=http://192.168.1.20:8000
 const String apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8000');
 

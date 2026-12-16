@@ -17,7 +17,7 @@ def _make_engine(url: str):
     eng = create_engine(url, **kwargs)
     if url.startswith("sqlite"):
         @event.listens_for(eng, "connect")
-        def _fk_on(dbapi_conn, _):  # SQLite me foreign keys default off hote hain
+        def _fk_on(dbapi_conn, _):  # Foreign keys are off by default in SQLite
             dbapi_conn.execute("PRAGMA foreign_keys=ON")
     return eng
 

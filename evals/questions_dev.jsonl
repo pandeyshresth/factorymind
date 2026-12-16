@@ -1,0 +1,40 @@
+{"question": "spindle itna garam kyu ho jata hai lambi job me", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "chiller ka filter kab saaf karna hai", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "spindle housing chhune pe jal raha hai", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "tool ki dhaar kharab ho gayi, cutting me jhatke", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "depth of cut kitna kam karna chahiye jab load zyada ho", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "part pe vibration ke nishan aa rahe hai", "machine_type": "cnc_mill", "expected": "E-217"}
+{"question": "cabinet ke andar garmi bahut hai, fan check kaise kare", "machine_type": "cnc_mill", "expected": "E-305"}
+{"question": "heat exchanger ki safai kaise karni hai", "machine_type": "cnc_mill", "expected": "E-305"}
+{"question": "coolant tank khali ho gaya", "machine_type": "cnc_mill", "expected": "E-410"}
+{"question": "coolant pump bina coolant ke chal raha hai", "machine_type": "cnc_mill", "expected": "E-410"}
+{"question": "X axis ruk gaya aur alarm aaya", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "way lube khatam ho gaya lagta hai, axis atak raha", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "coupling dheeli hai, kitna tight karna hai", "machine_type": "cnc_mill", "expected": "E-520"}
+{"question": "tool change ke time tool gir jata hai", "machine_type": "cnc_mill", "expected": "Tool Changer"}
+{"question": "roz subah machine me kya check kare", "machine_type": "cnc_mill", "expected": "Daily and Weekly"}
+{"question": "machine band karne ke baad kitni der rukna hai terminal chhune se pehle", "machine_type": "cnc_mill", "expected": "Safety Before"}
+{"question": "press me dabav nahi ban raha", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "relief valve kitne bar pe set hona chahiye", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "tank me tel kam hai, kaun sa oil daalu", "machine_type": "hydraulic_press", "expected": "HP-01"}
+{"question": "oil cooler ka fan nahi chal raha", "machine_type": "hydraulic_press", "expected": "HP-03"}
+{"question": "ram dheere chal raha hai aur tel garam", "machine_type": "hydraulic_press", "expected": "HP-03"}
+{"question": "pipe se tel tapak raha hai aur sssss awaaz", "machine_type": "hydraulic_press", "expected": "HP-07"}
+{"question": "fitting dheela hai tel nikal raha", "machine_type": "hydraulic_press", "expected": "HP-07"}
+{"question": "ram ko neeche lock kaise kare kaam se pehle", "machine_type": "hydraulic_press", "expected": "Hydraulic Safety"}
+{"question": "belt chal nahi rahi par pulley ghoom raha hai", "machine_type": "conveyor", "expected": "CV-02"}
+{"question": "pulley ki lagging chikni ho gayi", "machine_type": "conveyor", "expected": "CV-02"}
+{"question": "motor bahut garam aur conveyor band ho gaya", "machine_type": "conveyor", "expected": "CV-05"}
+{"question": "gearbox me oil kitna hona chahiye", "machine_type": "conveyor", "expected": "CV-05"}
+{"question": "belt ke kinare phat rahe hai", "machine_type": "conveyor", "expected": "CV-09"}
+{"question": "belt tedhi chal rahi hai", "machine_type": "conveyor", "expected": "CV-09"}
+{"question": "conveyor apne aap start ho sakta hai kya", "machine_type": "conveyor", "expected": "Before You Start"}
+{"question": "spindle overheat ho raha hai", "machine_type": "cnc_mill", "expected": "E-101"}
+{"question": "hydraulic hose leak", "machine_type": "hydraulic_press", "expected": "HP-07"}
+{"question": "machine ka warranty kitne saal ka hai", "machine_type": "cnc_mill", "expected": "REFUSE"}
+{"question": "press operator ki salary kitni hai", "machine_type": "hydraulic_press", "expected": "REFUSE"}
+{"question": "conveyor ka naya model kab aayega", "machine_type": "conveyor", "expected": "REFUSE"}
+{"question": "canteen me aaj khana kya hai", "machine_type": null, "expected": "REFUSE"}
+{"question": "laser cutter ka focus kaise set kare", "machine_type": null, "expected": "REFUSE"}
+{"question": "leave application kaise likhe", "machine_type": null, "expected": "REFUSE"}
+{"question": "CNC machine kitne ki aati hai", "machine_type": "cnc_mill", "expected": "REFUSE"}

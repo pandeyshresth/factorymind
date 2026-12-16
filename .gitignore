@@ -16,3 +16,4 @@ mobile/.dart_tool/
 node_modules/
 *.log
 !evals/results/field_offline_k3.json
+!evals/results/dev_offline_k3.json

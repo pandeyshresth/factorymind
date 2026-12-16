@@ -1,4 +1,4 @@
-"""Sensor reading aane par: risk predict karo, anomaly check karo, alert banao."""
+"""On each sensor reading: predict risk, check for anomalies and raise alerts."""
 from datetime import timedelta
 
 import numpy as np
@@ -15,14 +15,14 @@ DEDUPE = timedelta(hours=4)
 
 
 def _recent_alert(db: Session, machine_id: int, kind: str, ts=None) -> bool:
-    """Same machine + kind ka alert pichhle 4 ghante me already hai? (alert spam rokne ke liye)"""
+    """Is there already an alert of this kind for this machine in the last 4 hours? (prevents alert spam)"""
     ts = ts or utcnow()
     return db.execute(select(Alert.id).where(Alert.machine_id == machine_id, Alert.kind == kind,
                                              Alert.ts >= ts - DEDUPE, Alert.ts <= ts).limit(1)).first() is not None
 
 
 def anomaly_check(db: Session, r: SensorReading) -> list[dict]:
-    """Robust z-score (median/MAD) pichhli 100 readings ke against. tool_wear skip (wo badhta hi hai)."""
+    """Robust z-score (median/MAD) against the last 100 readings. tool_wear is skipped (it only ever grows)."""
     hist = db.execute(select(SensorReading).where(SensorReading.machine_id == r.machine_id,
                                                   SensorReading.id != r.id)
                       .order_by(SensorReading.ts.desc()).limit(100)).scalars().all()

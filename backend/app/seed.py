@@ -1,8 +1,8 @@
-"""Demo data: users, machines, manuals, 180 din ke synthetic repair logs, sensor history.
+"""Demo data: users, machines, manuals, 180 days of synthetic repair logs, sensor history.
 
-Run (backend/ folder se):  python -m app.seed            # reset nahi karta, missing cheezein banata hai
-                            python -m app.seed --reset    # sab tables drop + fresh
-ALL REPAIR LOGS ARE SYNTHETIC (AI4I me time/machine id nahi hota).
+Run (from the backend/ folder):  python -m app.seed            # no reset, only creates what is missing
+                                 python -m app.seed --reset    # drop all tables and start fresh
+ALL REPAIR LOGS ARE SYNTHETIC (AI4I has no timestamps or machine IDs).
 """
 import argparse
 import random
@@ -67,7 +67,7 @@ FAULTS = {
     ],
 }
 
-# Kuch machines "kamzor" hain taaki dashboard me pattern dikhe
+# Some machines are "weak" so that the dashboard shows a pattern
 FAILURE_RATE_PER_DAY = {"CNC-02": 0.12, "PRESS-01": 0.08, "CNC-03": 0.06}
 
 

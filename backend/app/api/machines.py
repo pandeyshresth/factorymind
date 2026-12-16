@@ -95,7 +95,7 @@ def ack_alert(alert_id: int, db: Session = Depends(get_db), user: User = Depends
 
 @router.post("/alerts/{alert_id}/work-order", response_model=WorkOrderOut, status_code=201)
 def alert_to_work_order(alert_id: int, db: Session = Depends(get_db), user: User = Depends(require_role("supervisor"))):
-    """Main demo loop: sensor alert -> incident -> agent draft (manual se fix) -> approval."""
+    """Main demo loop: sensor alert -> incident -> agent draft (fix from the manual) -> approval."""
     from app.agents.maintenance_agent import run_agent
 
     a = db.get(Alert, alert_id)

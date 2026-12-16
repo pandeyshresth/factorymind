@@ -2,9 +2,9 @@
 
 Graph:  load_incident -> check_history -> search_manual -> diagnose -> draft_work_order -> END
 
-Agent sirf DRAFT banata hai. Work order ka status `pending_approval` rehta hai jab tak
-supervisor `/work-orders/{id}/approve` na kare (human-in-the-loop). Agent khud koi final
-action nahi leta — ye master plan ka safety rule hai.
+The agent only creates a DRAFT. The work order stays `pending_approval` until a supervisor
+calls `/work-orders/{id}/approve` (human-in-the-loop). The agent never takes a final action
+on its own; this is a core safety rule of the project.
 """
 import re
 from typing import Any, TypedDict
@@ -68,7 +68,7 @@ def build_graph(db: Session):
                                        "repair_minutes": round(mins)}))
         scored.sort(key=lambda x: -x[0])
         uniq, seen = [], set()
-        for _, h in scored:  # same fix baar baar na dikhe
+        for _, h in scored:  # avoid showing the same fix repeatedly
             if h["resolution"] not in seen:
                 uniq.append(h)
                 seen.add(h["resolution"])
@@ -106,7 +106,7 @@ def build_graph(db: Session):
         if not manual["refused"] and (m := re.search(r"Likely causes?:\s*(.+)", manual["answer"])):
             causes.insert(0, f"Manual: {m.group(1).strip()}")
         texts = steps + [h["resolution"] for h in history]
-        # Part numbers jaise "VM-CF-20", "HP-SK-200" (fault codes jaise E-217 nahi)
+        # Part numbers such as "VM-CF-20" or "HP-SK-200" (not fault codes such as E-217)
         parts = sorted({p for s in texts for p in re.findall(r"\b[A-Z]{2,}-[A-Z]{2,}-\d+\b", s)})
         est = round(sum(h["repair_minutes"] for h in history) / len(history)) if history else 60
         conf = "high" if steps and history else "medium" if (steps or history) else "low"

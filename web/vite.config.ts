@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Dev me /api/* ko FastAPI (port 8000) pe proxy karte hain — CORS ki tension nahi
+// In dev, /api/* is proxied to FastAPI (port 8000), so there are no CORS issues
 export default defineConfig({
   plugins: [react()],
   server: {

@@ -20,7 +20,7 @@ MAX_BYTES = 30 * 1024 * 1024
 
 
 def _ingest_job(doc_id: int, path: str) -> None:
-    # Background job ka apna DB session. Scale pe: Redis queue (RQ/Celery/Arq) worker.
+    # The background job uses its own DB session. At scale: a Redis queue (RQ/Celery/Arq) worker.
     with SessionLocal() as db:
         doc = db.get(Document, doc_id)
         if doc:

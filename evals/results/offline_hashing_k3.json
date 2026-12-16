@@ -11,13 +11,13 @@
     "n_in_scope": 48,
     "n_out_of_scope": 12,
     "hit_rate@3_pct": 100.0,
-    "top1_accuracy_pct": 93.8,
-    "answer_cited_correct_pct": 95.7,
+    "top1_accuracy_pct": 95.8,
+    "answer_cited_correct_pct": 95.8,
     "refusal_accuracy_pct": 91.7,
-    "false_refusal_pct": 4.2,
-    "faithfulness_pct": 94.9,
-    "latency_ms_p50": 0.8,
-    "latency_ms_p95": 1.0,
+    "false_refusal_pct": 0.0,
+    "faithfulness_pct": 95.1,
+    "latency_ms_p50": 2.4,
+    "latency_ms_p95": 13.0,
     "llm_cost_usd_total": 0.0,
     "llm_cost_usd_per_query": 0.0,
     "failures": [
@@ -30,26 +30,6 @@
           "1. Safety Before Maintenance"
         ],
         "refused": false
-      },
-      {
-        "q": "flank wear limit for end mill",
-        "expected": "E-217",
-        "got": [
-          "4. Fault Code E-217 Spindle Overload and Overstrain",
-          "1. Safety Before Maintenance",
-          "6. Fault Code E-410 Low Coolant Level"
-        ],
-        "refused": true
-      },
-      {
-        "q": "tool kitna ghis gaya to badalna chahiye",
-        "expected": "E-217",
-        "got": [
-          "8. Tool Changer Problems",
-          "4. Fault Code E-217 Spindle Overload and Overstrain",
-          "1. Safety Before Maintenance"
-        ],
-        "refused": true
       },
       {
         "q": "which hydraulic oil grade to use",
@@ -104,7 +84,7 @@
       "top_sections": [
         "3. Fault Code E-101 Spindle Overheat",
         "5. Fault Code E-305 Heat Dissipation Failure",
-        "1. Safety Before Maintenance"
+        "3. Fault Code E-101 Spindle Overheat"
       ]
     },
     {
@@ -218,9 +198,9 @@
       "expected": "E-217",
       "hit": true,
       "top1": true,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
         "4. Fault Code E-217 Spindle Overload and Overstrain",
         "1. Safety Before Maintenance",
@@ -232,13 +212,13 @@
       "machine_type": "cnc_mill",
       "expected": "E-217",
       "hit": true,
-      "top1": false,
-      "refused": true,
-      "cited_ok": null,
-      "faithfulness": null,
+      "top1": true,
+      "refused": false,
+      "cited_ok": true,
+      "faithfulness": 1.0,
       "top_sections": [
-        "8. Tool Changer Problems",
         "4. Fault Code E-217 Spindle Overload and Overstrain",
+        "8. Tool Changer Problems",
         "1. Safety Before Maintenance"
       ]
     },

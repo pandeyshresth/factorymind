@@ -1,4 +1,4 @@
-"""App settings. Sab kuch .env se aata hai — kabhi bhi secrets code me mat likho."""
+"""App settings. Everything comes from .env; never write secrets in code."""
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -12,7 +12,7 @@ class Settings(BaseSettings):
 
     # Database: Postgres+pgvector in docker, SQLite for quick local/tests
     database_url: str = "sqlite:///./factorymind.db"
-    # Ask-your-data ke liye alag read-only connection (Postgres me read-only role)
+    # Separate read-only connection for Ask-your-data (a read-only role on Postgres)
     readonly_database_url: str | None = None
 
     # Auth
@@ -36,8 +36,11 @@ class Settings(BaseSettings):
     chunk_size: int = 800  # characters
     chunk_overlap: int = 150
     top_k: int = 5
-    # Agar best chunk ka score isse kam ho to "mujhe nahi pata" bolo
+    # If the best chunk scores below this, answer "I don't know"
     min_relevance: float = 0.12
+    # Share of question words the best chunk must cover (tuned on evals/questions_dev.jsonl)
+    min_overlap: float = 0.5
+    min_overlap_with_vector: float = 0.25
 
     # Ask-your-data guardrails
     sql_row_limit: int = 200
